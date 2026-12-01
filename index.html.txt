@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presencia y Armonía | Servicios Holísticos y Encuentros Conscientes</title>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        arena: '#FAF8F5',
+                        tierraSuave: '#F4EFE9',
+                        tierraBorde: '#EAE3D9',
+                        textoOscuro: '#2B2927',
+                        textoMute: '#686055',
+                        doradoTierra: '#826A4F',
+                        doradoHover: '#6D573F',
+                        whatsapp: '#25D366',
+                        whatsappHover: '#1EBE5D'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sutiles efectos visuales y scroll suave */
+        body {
+            background-color: #FAF8F5;
+            color: #2B2927;
+        }
+        .canvas-container {
+            position: relative;
+            background: radial-gradient(circle at center, rgba(244, 239, 233, 0.8) 0%, rgba(250, 248, 245, 0.2) 70%);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-textoOscuro selection:bg-tierraBorde selection:text-textoOscuro">
+
+    <!-- Navegación Minimalista Superior -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-arena/90 border-b border-tierraBorde/70 transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="font-serif text-xl sm:text-2xl tracking-wide text-textoOscuro font-medium">
+                Presencia & Armonía
+            </a>
+            <div class="flex items-center space-x-4 sm:space-x-8 text-xs sm:text-sm font-medium tracking-wider uppercase text-textoMute">
+                <a href="#encuentros" class="hover:text-doradoTierra transition-colors duration-200">Encuentros</a>
+                <a href="#sobre-mi" class="hover:text-doradoTierra transition-colors duration-200">Sobre mí</a>
+                <a href="#servicios" class="hover:text-doradoTierra transition-colors duration-200">Servicios</a>
+                <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="hover:text-doradoTierra transition-colors duration-200">Libro</a>
+                <a href="#donaciones" class="hover:text-doradoTierra text-doradoTierra transition-colors duration-200 font-semibold flex items-center gap-1">
+                    <span>💛</span> Donaciones
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cabecera Principal / Hero -->
+    <header class="relative pt-16 pb-12 sm:pt-24 sm:pb-16 px-6 text-center border-b border-tierraBorde/40 bg-gradient-to-b from-tierraSuave/50 via-arena to-arena">
+        <div class="max-w-3xl mx-auto space-y-4">
+            <span class="inline-block text-xs uppercase tracking-[0.25em] text-doradoTierra font-semibold bg-tierraSuave px-4 py-1.5 rounded-full border border-tierraBorde">
+                Espacio de Consciencia y Quietud
+            </span>
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-textoOscuro leading-[1.1]">
+                Presencia y Armonía
+            </h1>
+            <p class="font-sans font-light text-base sm:text-lg text-textoMute max-w-xl mx-auto leading-relaxed pt-2">
+                Un espacio libre, consciente y natural para reencontrarte con tu equilibrio interior, soltar el ruido del mundo y habitar el instante.
+            </p>
+        </div>
+
+        <!-- Módulo Central Interactivo: Audio de Meditación y Frecuencia Armónica 432 Hz -->
+        <div class="mt-12 max-w-xl mx-auto bg-white/80 backdrop-blur-sm border border-tierraBorde rounded-3xl p-6 sm:p-8 shadow-[0_10px_35px_rgba(0,0,0,0.02)]">
+            <div class="flex flex-col items-center">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-2 h-2 rounded-full bg-doradoTierra animate-pulse"></span>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-doradoTierra">Audio de Calma & Frecuencia Sonora (432 Hz)</span>
+                </div>
+                <p class="text-xs text-textoMute text-center max-w-md font-light mb-4">
+                    Pulsa reproducir para escuchar la pista sonora de calma y meditación o activa la frecuencia 432 Hz para acompañar tu lectura.
+                </p>
+
+                <!-- Reproductor de Audio Personalizado -->
+                <div class="w-full bg-tierraSuave/60 border border-tierraBorde/80 rounded-2xl p-4 mb-5 text-left space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] uppercase tracking-wider text-doradoTierra font-semibold">
+                            🎧 Pista de Meditación y Presencia
+                        </span>
+                        <button type="button" id="toggleTrackBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-doradoTierra hover:bg-doradoHover text-white transition-all shadow-sm">
+                            <span id="trackIcon">▶</span>
+                            <span id="trackLabel">Reproducir Audio</span>
+                        </button>
+                    </div>
+                    <audio id="meditationAudio" controls loop preload="auto" class="w-full">
+                        <source src="audio-meditacion.mp3" type="audio/mpeg">
+                        Tu navegador no admite la reproducción de audio integrada.
+                    </audio>
+                </div>
+
+                <!-- Visualizador de Ondas Canvas -->
+                <div class="w-full h-24 canvas-container rounded-2xl overflow-hidden border border-tierraBorde/60 mb-5 flex items-center justify-center">
+                    <canvas id="frequencyCanvas" class="w-full h-full block"></canvas>
+                </div>
+
+                <!-- Botón de Audio con Web Audio API -->
+                <button id="toggleAudioBtn" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium tracking-wide border border-doradoTierra/40 bg-tierraSuave hover:bg-doradoTierra hover:text-white transition-all duration-300 shadow-sm text-textoOscuro">
+                    <span id="audioIcon">▶</span>
+                    <span id="audioLabel">Reproducir Frecuencia 432 Hz</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal de Contenidos -->
+    <main class="max-w-4xl mx-auto px-5 sm:px-8 py-14 space-y-16">
+
+        <!-- SECCIÓN 1: Silencio al Atardecer -->
+        <section id="encuentros" class="bg-white border border-tierraBorde rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.02)] relative overflow-hidden transition-all duration-300">
+            <div class="absolute top-0 left-0 w-1.5 h-full bg-doradoTierra"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-doradoTierra">Comunidad & Presencia</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-textoOscuro mt-1 font-normal">
+                        Silencio al Atardecer
+                    </h2>
+                    <p class="text-sm text-doradoTierra italic font-serif">Encuentro de Presencia Consciente en Granada</p>
+                </div>
+                <span class="self-start sm:self-auto bg-tierraSuave text-doradoTierra text-xs font-semibold px-4 py-1.5 rounded-full border border-tierraBorde">
+                    Encuentro Libre & Laico
+                </span>
+            </div>
+
+            <div class="space-y-5 text-textoMute font-light text-base leading-relaxed">
+                <p class="text-lg text-textoOscuro font-serif italic">
+                    Un espacio libre, laico y totalmente gratuito para encontrarnos, respirar y practicar la presencia consciente en grupo, en plena naturaleza y con vistas a la Alhambra. Es, en esencia, un encuentro de almas rebuscándose a sí mismas.
+                </p>
+
+                <!-- Cuadro de dinámica y fechas variables -->
+                <div class="bg-tierraSuave/70 border border-tierraBorde p-6 rounded-2xl text-sm space-y-2.5 text-textoOscuro">
+                    <p class="font-semibold text-doradoTierra flex items-center gap-2">
+                        <span>📅</span> ¿Cómo funcionan las fechas y el lugar?
+                    </p>
+                    <p>• <strong>Fechas y horarios:</strong> Los días y horarios van variando según el flujo del momento y el estado de energía. Las convocatorias oficiales se anuncian siempre desde la plataforma de eventos.</p>
+                    <p>• <strong>Lugar habitual:</strong> Mirador de San Miguel Alto (Granada).</p>
+                    <p>• <strong>Inscripción:</strong> Para ver los próximos encuentros creados y reservar tu plaza fácilmente, entra directamente en nuestra página de Keda.</p>
+                </div>
+
+                <div class="space-y-4 pt-2">
+                    <h3 class="font-serif text-xl text-textoOscuro font-medium">🔇 ¿Cómo lo vivimos?</h3>
+                    <p>
+                        Las palabras tienen mucha fuerza y, a veces, nos pesan o no sabemos utilizarlas; por eso aquí no hay charlas ni exposiciones. Nos reunimos desde la <strong>presencia</strong> y el <strong>silencio</strong>, entendido como otra forma profunda de equilibrarnos en el momento en que empezamos a escucharnos a nosotros mismos.
+                    </p>
+                    <p>
+                        Muchas veces, un simple abrazo sincero, una sonrisa, una mirada cómplice o dirigirnos con respeto hacia el otro tienen el poder de transformar por completo la perspectiva de alguien. Aquí vienes a contar con ese calor de sentirte arropado sin tener que estar anclado a nadie: conectado contigo mismo, respetando tu espacio y llevando tu propio proceso paso a paso. Al ver que otros se unen y hacen lo mismo, sientes que no estás solo y la energía del grupo se sostiene de forma sutil.
+                    </p>
+                </div>
+
+                <div class="border-t border-tierraBorde/70 pt-4 space-y-2 text-sm">
+                    <p>
+                        <strong>🌧️ Importante sobre el clima:</strong> Dependemos del buen tiempo. Si llueve o la tarde se complica, no nos reuniremos en el mirador. En ese caso, la invitación es a encender una vela en casa y regalarte ese mismo espacio de conexión y calma en la calidez de tu hogar.
+                    </p>
+                    <p>
+                        <strong>🏠 Para tu práctica en casa:</strong> Recuerda que puedes apoyarte en la lectura pausada de <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="text-doradoTierra font-medium underline underline-offset-4 hover:text-doradoHover">Tiempo para ti</a> para acompañar tu calma y escucha interior en cualquier momento.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="mt-8 pt-6 border-t border-tierraBorde flex flex-wrap items-center justify-between gap-4">
+                <a href="https://www.keda.social/u/0032fe2c-a400-41ba-881e-999b191202e9" 
+                   target="_blank" 
+                   class="inline-flex items-center gap-2 bg-doradoTierra hover:bg-doradoHover text-white px-6 py-3 rounded-full text-sm font-medium transition-all shadow-sm">
+                    <span>📅</span> Ver próximos eventos en Keda Social
+                </a>
+                <a href="https://wa.me/34603235386?text=Hola,%20me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20los%20encuentros%20de%20Silencio%20al%20Atardecer" 
+                   target="_blank" 
+                   class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-6 py-3 rounded-full text-sm font-medium transition-all shadow-sm">
+                    <span>💬</span> Consultar dudas por WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1.5: Sobre mí -->
+        <section id="sobre-mi" class="bg-white border border-tierraBorde rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.02)] transition-all duration-300">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5">
+                    <div class="rounded-2xl overflow-hidden border border-tierraBorde bg-tierraSuave/50 shadow-sm">
+                        <img src="sobre-mi.jpg"
+                             alt="Sesión de acompañamiento consciente y calma en un espacio acogedor"
+                             class="w-full h-auto block object-cover">
+                    </div>
+                </div>
+
+                <div class="md:col-span-7 space-y-4 text-left">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-doradoTierra">Sobre mí</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-textoOscuro font-normal">
+                        Sara Gómez Martínez
+                    </h2>
+                    <p class="text-sm sm:text-base text-textoMute font-light leading-relaxed">
+                        Acompaño procesos de calma, presencia y equilibrio desde una mirada cercana, humana y libre de dogmas. Mi trabajo nace de la escucha pausada, del cuidado de los espacios cotidianos y de ayudar a que cada persona recupere su propio centro sin prisas.
+                    </p>
+                    <p class="text-sm sm:text-base text-textoMute font-light leading-relaxed">
+                        Además de los encuentros en el mirador y las sesiones en hogares o a distancia, escribí <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="text-doradoTierra font-medium underline underline-offset-4 hover:text-doradoHover">Tiempo para ti</a> como un refugio de lectura para los momentos en los que necesitas parar y escucharte.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: Catálogo de Servicios Holísticos -->
+        <section id="servicios" class="space-y-8">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <span class="text-xs font-semibold tracking-widest uppercase text-doradoTierra">Acompañamiento & Sanación</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-textoOscuro font-normal">
+                    Servicios Holísticos
+                </h2>
+                <p class="text-sm text-textoMute font-light">
+                    Procesos individuales, conscientes y respetuosos orientados a devolver la armonía a tu espacio y a tu cuerpo sutil.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Tarjeta 1: Limpieza del Hogar -->
+                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-doradoTierra/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl">🏡</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra">Presencial</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
+                            Limpieza y Purificación del Hogar
+                        </h3>
+                        <p class="text-sm text-textoMute font-light leading-relaxed mb-4">
+                            Aligera, renueva y resguarda la energía de tu vivienda. Los hogares acumulan el desgaste del día a día, discusiones o densidades ambientales que interrumpen el descanso reparador.
+                        </p>
+                        <div class="bg-tierraSuave/50 border border-tierraBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1 mb-6">
+                            <p>• <strong>Aportación:</strong> Donativo consciente (+ gastos de desplazamiento y materiales específicos).</p>
+                            <p>• <strong>Exclusividad:</strong> Máximo un hogar atendido al día.</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/34603235386?text=Hola,%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20para%20la%20limpieza%20energ%C3%A9tica%20de%20mi%20hogar" 
+                       target="_blank" 
+                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
+                        <span>💬</span> Reservar por WhatsApp
+                    </a>
+                </article>
+
+                <!-- Tarjeta 2: Calma y Acompañamiento -->
+                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-doradoTierra/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl">🌿</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra">Individual</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
+                            Calma y Acompañamiento para el Alma
+                        </h3>
+                        <p class="text-sm text-textoMute font-light leading-relaxed mb-4">
+                            Un espacio íntimo de alivio, escucha y descompresión para momentos de agobio, laberinto mental o sensación de vacío interior. Ejercicios suaves de presencia y reencuentro interior.
+                        </p>
+                        <div class="bg-tierraSuave/50 border border-tierraBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1 mb-6">
+                            <p>• <strong>Aportación:</strong> Donativo consciente (+ gastos y materiales necesarios).</p>
+                            <p>• <strong>Enfoque:</strong> Cuidado respetuoso, una sola sesión diaria.</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/34603235386?text=Hola,%20deseo%20concertar%20una%20sesi%C3%B3n%20de%20calma%20y%20acompa%C3%B1amiento" 
+                       target="_blank" 
+                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
+                        <span>💬</span> Reservar por WhatsApp
+                    </a>
+                </article>
+
+                <!-- Tarjeta 3: Limpia Tradicional con Huevo -->
+                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-doradoTierra/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl">🥚</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra">Ancestral</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
+                            Limpia Tradicional con Huevo
+                        </h3>
+                        <p class="text-sm text-textoMute font-light leading-relaxed mb-4">
+                            Método tradicional enfocado en descargar la densidad acumulada, el agotamiento inexplicable y la pesadez que no se alivia con el descanso común.
+                        </p>
+                        <div class="bg-tierraSuave/50 border border-tierraBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1 mb-6">
+                            <p>• <strong>Aportación:</strong> Donativo consciente (incluyendo gastos y materiales previstos).</p>
+                            <p>• <strong>Modalidad:</strong> Atención personalizada y dedicada.</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/34603235386?text=Hola,%20quiero%20pedir%20cita%20para%20una%20limpia%20energ%C3%A9tica%20con%20huevo" 
+                       target="_blank" 
+                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
+                        <span>💬</span> Reservar por WhatsApp
+                    </a>
+                </article>
+
+                <!-- Tarjeta 4: Ritualización y Envío de Piedras -->
+                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-doradoTierra/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl">💎</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra">A Distancia</span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
+                            Ritualización y Envío de Piedras
+                        </h3>
+                        <p class="text-sm text-textoMute font-light leading-relaxed mb-4">
+                            Preparación y consagración energética de minerales y piedras según el propósito que requieras (protección, calma, enfoque). Sin desplazamiento: envíos seguros directamente a tu domicilio.
+                        </p>
+                        <div class="bg-tierraSuave/50 border border-tierraBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1 mb-6">
+                            <p>• <strong>Aportación:</strong> Donativo consciente + coste del mineral y tarifa de envío postal.</p>
+                            <p>• <strong>Envíos:</strong> A todo el territorio nacional.</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/34603235386?text=Hola,%20me%20gustar%C3%ADa%20encargar%20una%20piedra%20ritualizada%20seg%C3%BAn%20mi%20prop%C3%B3sito" 
+                       target="_blank" 
+                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
+                        <span>💬</span> Consultar Propósito por WhatsApp
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: Pasarela Exclusiva de Donaciones y Apoyo -->
+        <section id="donaciones" class="bg-gradient-to-b from-white to-tierraSuave/70 border-2 border-dashed border-doradoTierra/50 rounded-3xl p-8 sm:p-12 shadow-[0_12px_40px_rgba(0,0,0,0.03)] text-center relative">
+            <div class="max-w-2xl mx-auto space-y-6">
+                <span class="inline-block text-xs font-semibold tracking-widest uppercase text-doradoTierra bg-white px-4 py-1 rounded-full border border-tierraBorde">
+                    Sostén y Gratitud
+                </span>
+
+                <h2 class="font-serif text-3xl sm:text-4xl text-textoOscuro font-normal">
+                    Pasarela de Donaciones y Apoyo
+                </h2>
+
+                <p class="text-sm sm:text-base text-textoMute font-light leading-relaxed">
+                    Si sientes que este espacio, los encuentros en el mirador o cualquiera de las labores resuena contigo y deseas contribuir a que sigan creciendo de manera libre y abierta, puedes aportar a través de los siguientes canales:
+                </p>
+
+                <!-- Tarjeta Bizum Directo -->
+                <div class="bg-white border border-tierraBorde p-6 rounded-2xl max-w-sm mx-auto shadow-sm">
+                    <span class="text-xs uppercase tracking-wider text-doradoTierra font-medium block mb-1">Bizum Directo</span>
+                    <span class="font-serif text-2xl sm:text-3xl font-medium text-textoOscuro tracking-wider block">
+                        +34 603 23 53 86
+                    </span>
+                    <span class="text-[11px] text-textoMute mt-1 block">Aceptado para aportaciones libres y donativos de servicios</span>
+                </div>
+
+                <!-- Botones de Enlace a WhyDonate y Notificación WhatsApp -->
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://whydonate.com/es/fundraising/sosten-mi-proyecto-holistico-apoya-mi-labor-de-presencia-y-bienestar" 
+                       target="_blank" 
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-doradoTierra hover:bg-doradoHover text-white px-7 py-3 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all shadow-sm">
+                        <span>💛</span> Apoyar Proyecto en WhyDonate
+                    </a>
+                    <a href="https://wa.me/34603235386?text=Hola,%20he%20realizado%20una%20donaci%C3%B3n%20y%20quer%C3%ADa%20notific%C3%A1rtelo" 
+                       target="_blank" 
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-7 py-3 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all shadow-sm">
+                        <span>💬</span> Avisar donación por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página Refinado -->
+    <footer class="border-t border-tierraBorde bg-tierraSuave/50 py-12 px-6 text-center text-xs text-textoMute font-light mt-12">
+        <div class="max-w-xl mx-auto space-y-3">
+            <p class="font-serif text-lg text-textoOscuro font-medium">Presencia y Armonía</p>
+            <p>
+                Libro oficial: 
+                <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="text-doradoTierra font-medium hover:underline">
+                    Tiempo para ti
+                </a>
+            </p>
+            <p>
+                Atención directa por WhatsApp: 
+                <a href="https://wa.me/34603235386" target="_blank" class="text-doradoTierra font-medium hover:underline">
+                    +34 603 23 53 86
+                </a>
+            </p>
+            <p>
+                Donaciones Bizum: <span class="font-medium text-textoOscuro">+34 603 23 53 86</span>
+            </p>
+            <div class="pt-4 text-[11px] text-textoMute/70">
+                &copy; 2026 Espacio de Presencia y Armonía. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica de Pista de Meditación, Frecuencia Sonora 432 Hz y Canvas Visualizer -->
+    <script>
+        (function() {
+            let audioCtx = null;
+            let oscillator = null;
+            let gainNode = null;
+            let isPlaying = false;
+
+            const trackAudio = document.getElementById('meditationAudio');
+            const toggleTrackBtn = document.getElementById('toggleTrackBtn');
+            const trackIcon = document.getElementById('trackIcon');
+            const trackLabel = document.getElementById('trackLabel');
+
+            const toggleBtn = document.getElementById('toggleAudioBtn');
+            const audioIcon = document.getElementById('audioIcon');
+            const audioLabel = document.getElementById('audioLabel');
+            const canvas = document.getElementById('frequencyCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function syncTrackButton() {
+                if (!trackAudio || !trackIcon || !trackLabel) return;
+                if (!trackAudio.paused) {
+                    trackIcon.textContent = '⏸';
+                    trackLabel.textContent = 'Pausar Audio';
+                } else {
+                    trackIcon.textContent = '▶';
+                    trackLabel.textContent = 'Reproducir Audio';
+                }
+            }
+
+            if (toggleTrackBtn && trackAudio) {
+                toggleTrackBtn.addEventListener('click', function() {
+                    if (trackAudio.paused) {
+                        trackAudio.play().catch(function(err) {
+                            console.log('Reproducción pendiente de interacción:', err);
+                        });
+                    } else {
+                        trackAudio.pause();
+                    }
+                });
+                trackAudio.addEventListener('play', syncTrackButton);
+                trackAudio.addEventListener('pause', syncTrackButton);
+            }
+
+            // Ajustar resolución del Canvas
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
+                canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
+                ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Dibujar ondas armónicas suaves
+            let step = 0;
+            function drawWaves() {
+                const w = canvas.parentElement.clientWidth;
+                const h = canvas.parentElement.clientHeight;
+
+                ctx.clearRect(0, 0, w, h);
+
+                const activeWave = isPlaying || (trackAudio && !trackAudio.paused);
+                const lines = activeWave ? 3 : 1;
+                const baseColor = activeWave ? 'rgba(130, 106, 79, ' : 'rgba(215, 203, 189, ';
+
+                for (let i = 0; i < lines; i++) {
+                    ctx.beginPath();
+                    ctx.lineWidth = activeWave ? 1.5 : 1;
+                    ctx.strokeStyle = baseColor + (activeWave ? (0.7 - i * 0.2) : 0.6) + ')';
+
+                    const frequency = activeWave ? 0.015 + (i * 0.005) : 0.008;
+                    const amplitude = activeWave ? 16 - (i * 4) : 4;
+                    const speed = activeWave ? step * 0.03 + (i * 0.5) : step * 0.01;
+
+                    for (let x = 0; x < w; x++) {
+                        const y = (h / 2) + Math.sin(x * frequency + speed) * amplitude;
+                        if (x === 0) {
+                            ctx.moveTo(x, y);
+                        } else {
+                            ctx.lineTo(x, y);
+                        }
+                    }
+                    ctx.stroke();
+                }
+
+                step++;
+                requestAnimationFrame(drawWaves);
+            }
+            requestAnimationFrame(drawWaves);
+
+            // Control de Audio (Oscilador 432 Hz con fade suave)
+            function toggleSound() {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!audioCtx) {
+                        audioCtx = new AudioContextClass();
+                    }
+
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    if (!isPlaying) {
+                        oscillator = audioCtx.createOscillator();
+                        gainNode = audioCtx.createGain();
+
+                        // 432 Hz - Tono sinusoidal suave
+                        oscillator.type = 'sine';
+                        oscillator.frequency.setValueAtTime(432, audioCtx.currentTime);
+
+                        // Fade in para evitar clics
+                        gainNode.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 1.2);
+
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+
+                        oscillator.start();
+                        isPlaying = true;
+                        audioIcon.textContent = '⏸';
+                        audioLabel.textContent = 'Pausar Frecuencia 432 Hz';
+                    } else {
+                        // Fade out
+                        if (gainNode && oscillator) {
+                            gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
+                            setTimeout(() => {
+                                try {
+                                    oscillator.stop();
+                                    oscillator.disconnect();
+                                } catch(e){}
+                            }, 800);
+                        }
+                        isPlaying = false;
+                        audioIcon.textContent = '▶';
+                        audioLabel.textContent = 'Reproducir Frecuencia 432 Hz';
+                    }
+                } catch(e) {
+                    console.log('Audio contextual note:', e);
+                }
+            }
+
+            toggleBtn.addEventListener('click', toggleSound);
+        })();
+    </script>
+</body>
+</html>
