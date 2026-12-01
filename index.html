@@ -39,10 +39,6 @@
             background-color: #FAF8F5;
             color: #2B2927;
         }
-        .canvas-container {
-            position: relative;
-            background: radial-gradient(circle at center, rgba(244, 239, 233, 0.8) 0%, rgba(250, 248, 245, 0.2) 70%);
-        }
     </style>
 </head>
 <body class="font-sans antialiased text-textoOscuro selection:bg-tierraBorde selection:text-textoOscuro">
@@ -79,19 +75,18 @@
             </p>
         </div>
 
-        <!-- Módulo Central Interactivo: Audio de Meditación y Frecuencia Armónica 432 Hz -->
+        <!-- Módulo Central Interactivo: Pista de Meditación y Presencia -->
         <div class="mt-12 max-w-xl mx-auto bg-white/80 backdrop-blur-sm border border-tierraBorde rounded-3xl p-6 sm:p-8 shadow-[0_10px_35px_rgba(0,0,0,0.02)]">
             <div class="flex flex-col items-center">
                 <div class="flex items-center gap-2 mb-2">
                     <span class="w-2 h-2 rounded-full bg-doradoTierra animate-pulse"></span>
-                    <span class="text-xs font-semibold uppercase tracking-widest text-doradoTierra">Audio de Calma & Frecuencia Sonora (432 Hz)</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-doradoTierra">Audio de Calma y Meditación</span>
                 </div>
                 <p class="text-xs text-textoMute text-center max-w-md font-light mb-4">
-                    Pulsa reproducir para escuchar la pista sonora de calma y meditación o activa la frecuencia 432 Hz para acompañar tu lectura.
+                    Pulsa reproducir para escuchar la pista sonora y acompañar tu lectura o tu momento de quietud.
                 </p>
 
-                <!-- Reproductor de Audio Personalizado -->
-                <div class="w-full bg-tierraSuave/60 border border-tierraBorde/80 rounded-2xl p-4 mb-5 text-left space-y-3">
+                <div class="w-full bg-tierraSuave/60 border border-tierraBorde/80 rounded-2xl p-4 text-left space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[11px] uppercase tracking-wider text-doradoTierra font-semibold">
                             🎧 Pista de Meditación y Presencia
@@ -105,18 +100,10 @@
                         <source src="audio-meditacion.mp3" type="audio/mpeg">
                         Tu navegador no admite la reproducción de audio integrada.
                     </audio>
+                    <p id="audioStatusMsg" class="text-[11px] text-textoMute hidden">
+                        No se ha podido cargar <strong>audio-meditacion.mp3</strong>. Revisa que el archivo esté subido en la raíz del repositorio con ese nombre exacto.
+                    </p>
                 </div>
-
-                <!-- Visualizador de Ondas Canvas -->
-                <div class="w-full h-24 canvas-container rounded-2xl overflow-hidden border border-tierraBorde/60 mb-5 flex items-center justify-center">
-                    <canvas id="frequencyCanvas" class="w-full h-full block"></canvas>
-                </div>
-
-                <!-- Botón de Audio con Web Audio API -->
-                <button id="toggleAudioBtn" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium tracking-wide border border-doradoTierra/40 bg-tierraSuave hover:bg-doradoTierra hover:text-white transition-all duration-300 shadow-sm text-textoOscuro">
-                    <span id="audioIcon">▶</span>
-                    <span id="audioLabel">Reproducir Frecuencia 432 Hz</span>
-                </button>
             </div>
         </div>
     </header>
@@ -401,24 +388,14 @@
         </div>
     </footer>
 
-    <!-- Lógica de Pista de Meditación, Frecuencia Sonora 432 Hz y Canvas Visualizer -->
+    <!-- Lógica de Pista de Meditación -->
     <script>
         (function() {
-            let audioCtx = null;
-            let oscillator = null;
-            let gainNode = null;
-            let isPlaying = false;
-
             const trackAudio = document.getElementById('meditationAudio');
             const toggleTrackBtn = document.getElementById('toggleTrackBtn');
             const trackIcon = document.getElementById('trackIcon');
             const trackLabel = document.getElementById('trackLabel');
-
-            const toggleBtn = document.getElementById('toggleAudioBtn');
-            const audioIcon = document.getElementById('audioIcon');
-            const audioLabel = document.getElementById('audioLabel');
-            const canvas = document.getElementById('frequencyCanvas');
-            const ctx = canvas.getContext('2d');
+            const audioStatusMsg = document.getElementById('audioStatusMsg');
 
             function syncTrackButton() {
                 if (!trackAudio || !trackIcon || !trackLabel) return;
@@ -435,114 +412,24 @@
                 toggleTrackBtn.addEventListener('click', function() {
                     if (trackAudio.paused) {
                         trackAudio.play().catch(function(err) {
-                            console.log('Reproducción pendiente de interacción:', err);
+                            if (audioStatusMsg) {
+                                audioStatusMsg.classList.remove('hidden');
+                            }
+                            console.log('Error al reproducir audio:', err);
                         });
                     } else {
                         trackAudio.pause();
                     }
                 });
+
                 trackAudio.addEventListener('play', syncTrackButton);
                 trackAudio.addEventListener('pause', syncTrackButton);
-            }
-
-            // Ajustar resolución del Canvas
-            function resizeCanvas() {
-                canvas.width = canvas.parentElement.clientWidth * window.devicePixelRatio;
-                canvas.height = canvas.parentElement.clientHeight * window.devicePixelRatio;
-                ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-            }
-            window.addEventListener('resize', resizeCanvas);
-            resizeCanvas();
-
-            // Dibujar ondas armónicas suaves
-            let step = 0;
-            function drawWaves() {
-                const w = canvas.parentElement.clientWidth;
-                const h = canvas.parentElement.clientHeight;
-
-                ctx.clearRect(0, 0, w, h);
-
-                const activeWave = isPlaying || (trackAudio && !trackAudio.paused);
-                const lines = activeWave ? 3 : 1;
-                const baseColor = activeWave ? 'rgba(130, 106, 79, ' : 'rgba(215, 203, 189, ';
-
-                for (let i = 0; i < lines; i++) {
-                    ctx.beginPath();
-                    ctx.lineWidth = activeWave ? 1.5 : 1;
-                    ctx.strokeStyle = baseColor + (activeWave ? (0.7 - i * 0.2) : 0.6) + ')';
-
-                    const frequency = activeWave ? 0.015 + (i * 0.005) : 0.008;
-                    const amplitude = activeWave ? 16 - (i * 4) : 4;
-                    const speed = activeWave ? step * 0.03 + (i * 0.5) : step * 0.01;
-
-                    for (let x = 0; x < w; x++) {
-                        const y = (h / 2) + Math.sin(x * frequency + speed) * amplitude;
-                        if (x === 0) {
-                            ctx.moveTo(x, y);
-                        } else {
-                            ctx.lineTo(x, y);
-                        }
+                trackAudio.addEventListener('error', function() {
+                    if (audioStatusMsg) {
+                        audioStatusMsg.classList.remove('hidden');
                     }
-                    ctx.stroke();
-                }
-
-                step++;
-                requestAnimationFrame(drawWaves);
+                });
             }
-            requestAnimationFrame(drawWaves);
-
-            // Control de Audio (Oscilador 432 Hz con fade suave)
-            function toggleSound() {
-                try {
-                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                    if (!audioCtx) {
-                        audioCtx = new AudioContextClass();
-                    }
-
-                    if (audioCtx.state === 'suspended') {
-                        audioCtx.resume();
-                    }
-
-                    if (!isPlaying) {
-                        oscillator = audioCtx.createOscillator();
-                        gainNode = audioCtx.createGain();
-
-                        // 432 Hz - Tono sinusoidal suave
-                        oscillator.type = 'sine';
-                        oscillator.frequency.setValueAtTime(432, audioCtx.currentTime);
-
-                        // Fade in para evitar clics
-                        gainNode.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-                        gainNode.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 1.2);
-
-                        oscillator.connect(gainNode);
-                        gainNode.connect(audioCtx.destination);
-
-                        oscillator.start();
-                        isPlaying = true;
-                        audioIcon.textContent = '⏸';
-                        audioLabel.textContent = 'Pausar Frecuencia 432 Hz';
-                    } else {
-                        // Fade out
-                        if (gainNode && oscillator) {
-                            gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
-                            setTimeout(() => {
-                                try {
-                                    oscillator.stop();
-                                    oscillator.disconnect();
-                                } catch(e){}
-                            }, 800);
-                        }
-                        isPlaying = false;
-                        audioIcon.textContent = '▶';
-                        audioLabel.textContent = 'Reproducir Frecuencia 432 Hz';
-                    }
-                } catch(e) {
-                    console.log('Audio contextual note:', e);
-                }
-            }
-
-            toggleBtn.addEventListener('click', toggleSound);
         })();
     </script>
 </body>
