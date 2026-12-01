@@ -62,7 +62,7 @@
     </nav>
 
     <!-- Cabecera Principal / Hero -->
-    <header class="relative pt-16 pb-12 sm:pt-24 sm:pb-16 px-6 text-center border-b border-tierraBorde/40 bg-gradient-to-b from-tierraSuave/50 via-arena to-arena">
+    <header class="relative pt-16 pb-14 sm:pt-24 sm:pb-20 px-6 text-center border-b border-tierraBorde/40 bg-gradient-to-b from-tierraSuave/50 via-arena to-arena">
         <div class="max-w-3xl mx-auto space-y-4">
             <span class="inline-block text-xs uppercase tracking-[0.25em] text-doradoTierra font-semibold bg-tierraSuave px-4 py-1.5 rounded-full border border-tierraBorde">
                 Espacio de Consciencia y Quietud
@@ -73,38 +73,6 @@
             <p class="font-sans font-light text-base sm:text-lg text-textoMute max-w-xl mx-auto leading-relaxed pt-2">
                 Un espacio libre, consciente y natural para reencontrarte con tu equilibrio interior, soltar el ruido del mundo y habitar el instante.
             </p>
-        </div>
-
-        <!-- Módulo Central Interactivo: Pista de Meditación y Presencia -->
-        <div class="mt-12 max-w-xl mx-auto bg-white/80 backdrop-blur-sm border border-tierraBorde rounded-3xl p-6 sm:p-8 shadow-[0_10px_35px_rgba(0,0,0,0.02)]">
-            <div class="flex flex-col items-center">
-                <div class="flex items-center gap-2 mb-2">
-                    <span class="w-2 h-2 rounded-full bg-doradoTierra animate-pulse"></span>
-                    <span class="text-xs font-semibold uppercase tracking-widest text-doradoTierra">Audio de Calma y Meditación</span>
-                </div>
-                <p class="text-xs text-textoMute text-center max-w-md font-light mb-4">
-                    Reproducción continua en bucle para acompañar tu visita, tu lectura o tu momento de quietud.
-                </p>
-
-                <div class="w-full bg-tierraSuave/60 border border-tierraBorde/80 rounded-2xl p-4 text-left space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] uppercase tracking-wider text-doradoTierra font-semibold">
-                            🎧 Pista de Meditación y Presencia (Bucle)
-                        </span>
-                        <button type="button" id="toggleTrackBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-doradoTierra hover:bg-doradoHover text-white transition-all shadow-sm">
-                            <span id="trackIcon">▶</span>
-                            <span id="trackLabel">Reproducir Audio</span>
-                        </button>
-                    </div>
-                    <audio id="meditationAudio" controls autoplay loop preload="auto" class="w-full">
-                        <source src="audio-meditacion.mp3" type="audio/mpeg">
-                        Tu navegador no admite la reproducción de audio integrada.
-                    </audio>
-                    <p id="audioStatusMsg" class="text-[11px] text-textoMute hidden">
-                        No se ha podido cargar o reproducir <strong>audio-meditacion.mp3</strong>. Comprueba que el archivo esté subido en la raíz del repositorio con peso real.
-                    </p>
-                </div>
-            </div>
         </div>
     </header>
 
@@ -387,80 +355,5 @@
             </div>
         </div>
     </footer>
-
-    <!-- Lógica de Pista de Meditación en Bucle y Autoreproducción -->
-    <script>
-        (function() {
-            const trackAudio = document.getElementById('meditationAudio');
-            const toggleTrackBtn = document.getElementById('toggleTrackBtn');
-            const trackIcon = document.getElementById('trackIcon');
-            const trackLabel = document.getElementById('trackLabel');
-            const audioStatusMsg = document.getElementById('audioStatusMsg');
-            let userPausedManually = false;
-
-            if (!trackAudio) return;
-            trackAudio.loop = true;
-
-            function syncTrackButton() {
-                if (!trackIcon || !trackLabel) return;
-                if (!trackAudio.paused) {
-                    trackIcon.textContent = '⏸';
-                    trackLabel.textContent = 'Pausar Audio';
-                } else {
-                    trackIcon.textContent = '▶';
-                    trackLabel.textContent = 'Reproducir Audio';
-                }
-            }
-
-            function tryAutoplay() {
-                if (userPausedManually || !trackAudio.paused) return;
-                trackAudio.play().then(function() {
-                    if (audioStatusMsg) audioStatusMsg.classList.add('hidden');
-                    syncTrackButton();
-                }).catch(function() {
-                    syncTrackButton();
-                });
-            }
-
-            if (toggleTrackBtn) {
-                toggleTrackBtn.addEventListener('click', function() {
-                    if (trackAudio.paused) {
-                        userPausedManually = false;
-                        trackAudio.play().catch(function(err) {
-                            if (audioStatusMsg) audioStatusMsg.classList.remove('hidden');
-                            console.log('Error al reproducir audio:', err);
-                        });
-                    } else {
-                        userPausedManually = true;
-                        trackAudio.pause();
-                    }
-                });
-            }
-
-            trackAudio.addEventListener('play', syncTrackButton);
-            trackAudio.addEventListener('pause', syncTrackButton);
-            trackAudio.addEventListener('ended', function() {
-                if (!userPausedManually) {
-                    trackAudio.currentTime = 0;
-                    trackAudio.play().catch(function() {});
-                }
-            });
-            trackAudio.addEventListener('error', function() {
-                if (audioStatusMsg) audioStatusMsg.classList.remove('hidden');
-            });
-
-            window.addEventListener('load', tryAutoplay);
-            document.addEventListener('DOMContentLoaded', tryAutoplay);
-
-            function unlockOnFirstInteraction() {
-                if (!userPausedManually && trackAudio.paused) {
-                    tryAutoplay();
-                }
-            }
-            ['click', 'touchstart', 'keydown'].forEach(function(evt) {
-                document.addEventListener(evt, unlockOnFirstInteraction, { once: true, passive: true });
-            });
-        })();
-    </script>
 </body>
 </html>
