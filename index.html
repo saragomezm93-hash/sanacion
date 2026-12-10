@@ -18,6 +18,8 @@
                         arena: '#FAF8F5',
                         tierraSuave: '#F4EFE9',
                         tierraBorde: '#EAE3D9',
+                        rosaPastel: '#F5E4E6',
+                        rosaBorde: '#E8CDD1',
                         textoOscuro: '#2B2927',
                         textoMute: '#686055',
                         doradoTierra: '#826A4F',
@@ -40,7 +42,7 @@
         }
     </style>
 </head>
-<body class="font-sans antialiased text-textoOscuro selection:bg-tierraBorde selection:text-textoOscuro">
+<body class="font-sans antialiased text-textoOscuro selection:bg-rosaPastel selection:text-textoOscuro">
 
     <!-- Navegación Minimalista Superior -->
     <nav class="sticky top-0 z-50 backdrop-blur-md bg-arena/90 border-b border-tierraBorde/70 transition-all duration-300">
@@ -63,9 +65,9 @@
     </nav>
 
     <!-- Cabecera Principal / Hero -->
-    <header class="relative pt-16 pb-14 sm:pt-24 sm:pb-20 px-6 text-center border-b border-tierraBorde/40 bg-gradient-to-b from-tierraSuave/50 via-arena to-arena">
+    <header class="relative pt-16 pb-14 sm:pt-24 sm:pb-20 px-6 text-center border-b border-tierraBorde/40 bg-gradient-to-b from-rosaPastel/45 via-tierraSuave/40 to-arena">
         <div class="max-w-3xl mx-auto space-y-4">
-            <span class="inline-block text-xs uppercase tracking-[0.25em] text-doradoTierra font-semibold bg-tierraSuave px-4 py-1.5 rounded-full border border-tierraBorde">
+            <span class="inline-block text-xs uppercase tracking-[0.25em] text-doradoTierra font-semibold bg-rosaPastel px-4 py-1.5 rounded-full border border-rosaBorde">
                 Acompañamiento, Energía y Bienestar
             </span>
             <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-textoOscuro leading-[1.1]">
@@ -84,7 +86,7 @@
         <section id="sobre-mi" class="bg-white border border-tierraBorde rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.02)] transition-all duration-300">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                 <div class="md:col-span-5">
-                    <div class="rounded-2xl overflow-hidden border border-tierraBorde bg-tierraSuave/50 shadow-sm">
+                    <div class="rounded-2xl overflow-hidden border border-rosaBorde bg-rosaPastel/35 shadow-sm">
                         <img src="sobre-mi.jpg"
                              alt="Sara en un espacio tranquilo y acogedor"
                              class="w-full h-auto block object-cover">
@@ -125,29 +127,29 @@
             </div>
 
             <!-- Beneficios clave de las sesiones -->
-            <div class="bg-white border border-tierraBorde rounded-3xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.02)] space-y-4">
+            <div class="bg-white border border-rosaBorde rounded-3xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.02)] space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <h3 class="font-serif text-2xl text-textoOscuro font-normal">
                         ¿En qué te ayudan estas sesiones?
                     </h3>
-                    <span class="text-xs text-doradoTierra font-medium bg-tierraSuave px-3.5 py-1 rounded-full border border-tierraBorde self-start sm:self-auto">
+                    <span class="text-xs text-textoOscuro font-medium bg-rosaPastel px-3.5 py-1 rounded-full border border-rosaBorde self-start sm:self-auto">
                         🎁 Para ti o para regalar
                     </span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                    <div class="bg-tierraSuave/50 border border-tierraBorde/70 rounded-2xl p-4 space-y-1">
+                    <div class="bg-rosaPastel/35 border border-rosaBorde/80 rounded-2xl p-4 space-y-1">
                         <p class="font-semibold text-textoOscuro">Soltar emociones retenidas</p>
                         <p class="text-textoMute font-light leading-relaxed">
                             Ayudar a liberar cargas acumuladas, ese vacío emocional que pesa y aliviar la carga mental.
                         </p>
                     </div>
-                    <div class="bg-tierraSuave/50 border border-tierraBorde/70 rounded-2xl p-4 space-y-1">
+                    <div class="bg-tierraSuave/60 border border-tierraBorde/80 rounded-2xl p-4 space-y-1">
                         <p class="font-semibold text-textoOscuro">Frenar el estrés y recuperar la calma</p>
                         <p class="text-textoMute font-light leading-relaxed">
                             Bajar el ritmo de las prisas diarias, hablar o estar en silencio y volver a sentir tranquilidad.
                         </p>
                     </div>
-                    <div class="bg-tierraSuave/50 border border-tierraBorde/70 rounded-2xl p-4 space-y-1">
+                    <div class="bg-rosaPastel/35 border border-rosaBorde/80 rounded-2xl p-4 space-y-1">
                         <p class="font-semibold text-textoOscuro">Ganar claridad sin dependencia</p>
                         <p class="text-textoMute font-light leading-relaxed">
                             Ver las cosas con más claridad y volver a escucharte a ti mismo, sin depender de nadie.
@@ -159,11 +161,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                 <!-- Tarjeta 1: Sesión Individual de Acompañamiento y Energía -->
-                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-doradoTierra/50 transition-all">
+                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-rosaBorde transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl">🌿</span>
-                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra">Privada · 1 Persona</span>
+                            <span class="text-3xl bg-rosaPastel/60 p-2.5 rounded-2xl border border-rosaBorde/60">🌿</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-rosaPastel/70 rounded-full text-textoOscuro border border-rosaBorde/70">Privada · 1 Persona</span>
                         </div>
                         <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
                             Sesión Individual de Acompañamiento y Energía
@@ -171,7 +173,7 @@
                         <p class="text-sm text-textoMute font-light leading-relaxed mb-4">
                             Una hora privada (individual, para 1 sola persona) para bajar el ritmo, hablar o estar en silencio. Trabajo con las energías y las frecuencias para soltar emociones retenidas, aliviar el vacío emocional, frenar el estrés y volver a escucharte sin depender de nadie.
                         </p>
-                        <div class="bg-tierraSuave/50 border border-tierraBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1.5 mb-6">
+                        <div class="bg-rosaPastel/25 border border-rosaBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1.5 mb-6">
                             <p>• <strong>Duración y formato:</strong> 1 hora · Privada (1 sola persona).</p>
                             <p>• <strong>Precio sesión (Granada capital, sala o domicilio):</strong> <strong>45 €</strong> <span class="text-textoMute">(pueblos de alrededores: +5 € a 10 € según distancia)</span>.</p>
                             <p>• <strong>Bono de 3 sesiones:</strong> <strong>120 €</strong> <span class="text-textoMute">(sale a 40 €/sesión · ideal para continuidad o tarjeta regalo)</span>.</p>
@@ -185,11 +187,11 @@
                 </article>
 
                 <!-- Tarjeta 2: Limpieza y Armonización Energética del Hogar -->
-                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-doradoTierra/50 transition-all">
+                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-rosaBorde transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl">🏡</span>
-                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra">A Domicilio</span>
+                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl border border-tierraBorde">🏡</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra border border-tierraBorde">A Domicilio</span>
                         </div>
                         <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
                             Limpieza y Armonización Energética del Hogar
@@ -211,11 +213,11 @@
                 </article>
 
                 <!-- Tarjeta 3: Limpieza Energética Tradicional con Huevo -->
-                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-doradoTierra/50 transition-all">
+                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-rosaBorde transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl">🥚</span>
-                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra">Privada · 1 Persona</span>
+                            <span class="text-3xl bg-rosaPastel/60 p-2.5 rounded-2xl border border-rosaBorde/60">🥚</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-rosaPastel/70 rounded-full text-textoOscuro border border-rosaBorde/70">Privada · 1 Persona</span>
                         </div>
                         <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
                             Limpieza Energética Tradicional con Huevo
@@ -223,7 +225,7 @@
                         <p class="text-sm text-textoMute font-light leading-relaxed mb-4">
                             Práctica tradicional enfocada en descargar la pesadez, el cansancio acumulado o las emociones retenidas que se sienten como un peso difícil de soltar.
                         </p>
-                        <div class="bg-tierraSuave/50 border border-tierraBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1.5 mb-6">
+                        <div class="bg-rosaPastel/25 border border-rosaBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1.5 mb-6">
                             <p>• <strong>Formato:</strong> Sesión privada e individual (1 sola persona).</p>
                             <p>• <strong>Precio sesión (Granada capital, sala o domicilio):</strong> <strong>45 €</strong> <span class="text-textoMute">(materiales incluidos)</span>.</p>
                             <p>• <strong>Pueblos de alrededores:</strong> +5 € a 10 € según distancia.</p>
@@ -237,11 +239,11 @@
                 </article>
 
                 <!-- Tarjeta 4: Preparación y Envío de Piedras -->
-                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-doradoTierra/50 transition-all">
+                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-rosaBorde transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl">💎</span>
-                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra">A Medida / Envío</span>
+                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl border border-tierraBorde">💎</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra border border-tierraBorde">A Medida / Envío</span>
                         </div>
                         <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
                             Preparación y Envío de Piedras
@@ -283,7 +285,7 @@
                     Ámbitos en los que pueden acompañarte
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                    <div class="bg-tierraSuave/50 border border-tierraBorde/80 rounded-2xl p-5 space-y-1.5">
+                    <div class="bg-rosaPastel/35 border border-rosaBorde/80 rounded-2xl p-5 space-y-1.5">
                         <p class="font-semibold text-textoOscuro">🤍 Vínculos y emociones retenidas</p>
                         <p class="text-textoMute font-light leading-relaxed">
                             Para suavizar cargas del pasado, aliviar un vacío emocional y favorecer relaciones más tranquilas y honestas.
@@ -301,7 +303,7 @@
                             Para frenar el estrés del día a día, bajar revoluciones y favorecer un descanso más sereno.
                         </p>
                     </div>
-                    <div class="bg-tierraSuave/50 border border-tierraBorde/80 rounded-2xl p-5 space-y-1.5">
+                    <div class="bg-rosaPastel/35 border border-rosaBorde/80 rounded-2xl p-5 space-y-1.5">
                         <p class="font-semibold text-textoOscuro">🌱 Etapas de cambio</p>
                         <p class="text-textoMute font-light leading-relaxed">
                             Un apoyo sencillo y cercano en momentos de transición, maternidad o cambios personales.
@@ -317,7 +319,7 @@
             </div>
 
             <!-- Trabajo personalizado realizado por Sara -->
-            <div class="bg-tierraSuave/40 border border-tierraBorde rounded-2xl p-6 space-y-2.5">
+            <div class="bg-rosaPastel/30 border border-rosaBorde rounded-2xl p-6 space-y-2.5">
                 <h3 class="font-serif text-2xl text-textoOscuro font-normal">
                     Preparado a medida para lo que necesitas hoy
                 </h3>
@@ -374,12 +376,12 @@
 
             <div class="space-y-6">
                 <!-- 1. Acompañamiento Individual y Energético -->
-                <article class="bg-tierraSuave/40 border border-tierraBorde rounded-2xl p-6 sm:p-7 space-y-4">
+                <article class="bg-rosaPastel/25 border border-rosaBorde/80 rounded-2xl p-6 sm:p-7 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <h3 class="font-serif text-2xl text-textoOscuro font-normal">
                             1. Sesión Privada de Acompañamiento y Energía (1 Hora)
                         </h3>
-                        <span class="self-start sm:self-auto text-[11px] font-medium uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-tierraBorde text-doradoTierra">
+                        <span class="self-start sm:self-auto text-[11px] font-medium uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-rosaBorde text-textoOscuro">
                             45 € · Bono 3: 120 €
                         </span>
                     </div>
@@ -387,13 +389,13 @@
                         El estrés del día a día, las prisas o ese vacío emocional que pesa sin avisar se van acumulando cuando no paras. Aquí tienes una hora privada, solo para ti, para bajar el ritmo, hablar o estar en silencio.
                     </p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm pt-1">
-                        <div class="bg-white/80 border border-tierraBorde/70 rounded-xl p-4 space-y-1">
+                        <div class="bg-white/85 border border-tierraBorde/70 rounded-xl p-4 space-y-1">
                             <p class="font-semibold text-textoOscuro">¿Cómo se vive la sesión?</p>
                             <p class="text-textoMute font-light leading-relaxed">
                                 A veces hace falta hablar y soltar lo que llevas dentro; otras veces, guardar silencio. Trabajo con las energías y las frecuencias para ayudar a soltar emociones retenidas, aliviar el vacío emocional y darte cuenta de cosas que llevabas tiempo sin ver.
                             </p>
                         </div>
-                        <div class="bg-white/80 border border-tierraBorde/70 rounded-xl p-4 space-y-1">
+                        <div class="bg-white/85 border border-tierraBorde/70 rounded-xl p-4 space-y-1">
                             <p class="font-semibold text-doradoTierra">Qué te llevas y opciones</p>
                             <p class="text-textoMute font-light leading-relaxed">
                                 Aliviar la carga mental, frenar el estrés, recuperar la calma, ganar claridad y volver a escucharte sin depender de mí. <strong>45 € en Granada capital</strong> (sala o domicilio; alrededores +5 € a 10 €). Disponible en <strong>bono de 3 sesiones (120 €)</strong> o <strong>tarjeta regalo</strong>.
@@ -497,7 +499,7 @@
 
         <!-- SECCIÓN 3: Silencio al Atardecer -->
         <section id="encuentros" class="bg-white border border-tierraBorde rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.02)] relative overflow-hidden transition-all duration-300">
-            <div class="absolute top-0 left-0 w-1.5 h-full bg-doradoTierra"></div>
+            <div class="absolute top-0 left-0 w-1.5 h-full bg-rosaBorde"></div>
 
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
@@ -507,7 +509,7 @@
                     </h2>
                     <p class="text-sm text-doradoTierra italic font-serif">Inspiración para tu rato de calma y silencio en Granada</p>
                 </div>
-                <span class="self-start sm:self-auto bg-tierraSuave text-doradoTierra text-xs font-semibold px-4 py-1.5 rounded-full border border-tierraBorde">
+                <span class="self-start sm:self-auto bg-rosaPastel/60 text-textoOscuro text-xs font-semibold px-4 py-1.5 rounded-full border border-rosaBorde">
                     Invitación Abierta y Laica
                 </span>
             </div>
@@ -564,9 +566,9 @@
         </section>
 
         <!-- SECCIÓN 4: Apoyo Libre para los Encuentros Abiertos -->
-        <section id="donaciones" class="bg-gradient-to-b from-white to-tierraSuave/70 border-2 border-dashed border-doradoTierra/50 rounded-3xl p-8 sm:p-12 shadow-[0_12px_40px_rgba(0,0,0,0.03)] text-center relative">
+        <section id="donaciones" class="bg-gradient-to-b from-white via-rosaPastel/20 to-tierraSuave/70 border-2 border-dashed border-rosaBorde rounded-3xl p-8 sm:p-12 shadow-[0_12px_40px_rgba(0,0,0,0.03)] text-center relative">
             <div class="max-w-2xl mx-auto space-y-6">
-                <span class="inline-block text-xs font-semibold tracking-widest uppercase text-doradoTierra bg-white px-4 py-1 rounded-full border border-tierraBorde">
+                <span class="inline-block text-xs font-semibold tracking-widest uppercase text-textoOscuro bg-rosaPastel/80 px-4 py-1 rounded-full border border-rosaBorde">
                     Sostén y Gratitud
                 </span>
 
@@ -579,7 +581,7 @@
                 </p>
 
                 <!-- Tarjeta Bizum Directo -->
-                <div class="bg-white border border-tierraBorde p-6 rounded-2xl max-w-sm mx-auto shadow-sm">
+                <div class="bg-white border border-rosaBorde p-6 rounded-2xl max-w-sm mx-auto shadow-sm">
                     <span class="text-xs uppercase tracking-wider text-doradoTierra font-medium block mb-1">Bizum Directo</span>
                     <span class="font-serif text-2xl sm:text-3xl font-medium text-textoOscuro tracking-wider block">
                         +34 603 23 53 86
@@ -606,7 +608,7 @@
     </main>
 
     <!-- Pie de Página Refinado -->
-    <footer class="border-t border-tierraBorde bg-tierraSuave/50 py-12 px-6 text-center text-xs text-textoMute font-light mt-12">
+    <footer class="border-t border-rosaBorde/80 bg-gradient-to-b from-rosaPastel/25 to-tierraSuave/60 py-12 px-6 text-center text-xs text-textoMute font-light mt-12">
         <div class="max-w-xl mx-auto space-y-3">
             <p class="font-serif text-lg text-textoOscuro font-medium">Presencia y Armonía</p>
             <p>
