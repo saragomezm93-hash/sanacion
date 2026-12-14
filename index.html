@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presencia y Armonía | Acompañamiento, Energía y Bienestar</title>
+    <title>Presencia y Armonía | Acompañamiento en Liberación Emocional y Limpieza Energética</title>
     <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -15,15 +15,17 @@
             theme: {
                 extend: {
                     colors: {
-                        arena: '#FAF8F5',
-                        tierraSuave: '#F4EFE9',
-                        tierraBorde: '#EAE3D9',
-                        rosaPastel: '#F5E4E6',
-                        rosaBorde: '#E8CDD1',
-                        textoOscuro: '#2B2927',
-                        textoMute: '#686055',
-                        doradoTierra: '#826A4F',
-                        doradoHover: '#6D573F',
+                        cremaBase: '#FBF8F4',
+                        acuarelaRosa: '#F4E4E6',
+                        acuarelaSuave: '#F8EEF0',
+                        tierraSuave: '#F3ECE4',
+                        doradoMarco: '#C5A87E',
+                        doradoOscuro: '#8C6D46',
+                        doradoHover: '#735836',
+                        burdeosSuave: '#985263',
+                        burdeosHover: '#804151',
+                        textoPrincipal: '#332829',
+                        textoSecundario: '#665859',
                         whatsapp: '#25D366',
                         whatsappHover: '#1EBE5D'
                     },
@@ -37,229 +39,315 @@
     </script>
     <style>
         body {
-            background-color: #FAF8F5;
-            color: #2B2927;
+            background-color: #FBF8F4;
+            color: #332829;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(244, 228, 230, 0.65) 0%, transparent 45%),
+                radial-gradient(circle at 100% 15%, rgba(244, 228, 230, 0.55) 0%, transparent 40%),
+                radial-gradient(circle at 50% 60%, rgba(243, 236, 228, 0.45) 0%, transparent 55%),
+                radial-gradient(circle at 10% 95%, rgba(244, 228, 230, 0.6) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+        /* Doble marco dorado geométrico inspirado en el diseño */
+        .marco-dorado {
+            position: relative;
+        }
+        .marco-dorado::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(197, 168, 126, 0.45);
+            border-radius: 1.25rem;
+            pointer-events: none;
+        }
+        /* Ocultar barra de scroll en menú móvil manteniendo desplazamiento */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 </head>
-<body class="font-sans antialiased text-textoOscuro selection:bg-rosaPastel selection:text-textoOscuro">
+<body class="font-sans antialiased text-textoPrincipal selection:bg-acuarelaRosa selection:text-textoPrincipal overflow-x-hidden">
 
-    <!-- Navegación Minimalista Superior -->
-    <nav class="sticky top-0 z-50 backdrop-blur-md bg-arena/90 border-b border-tierraBorde/70 transition-all duration-300">
-        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="#" class="font-serif text-xl sm:text-2xl tracking-wide text-textoOscuro font-medium">
-                Presencia y Armonía
-            </a>
-            <div class="flex items-center space-x-3 sm:space-x-5 text-xs sm:text-sm font-medium tracking-wider uppercase text-textoMute overflow-x-auto">
-                <a href="#sobre-mi" class="hover:text-doradoTierra transition-colors duration-200 whitespace-nowrap">Sobre mí</a>
-                <a href="#servicios" class="hover:text-doradoTierra transition-colors duration-200 whitespace-nowrap">Servicios</a>
-                <a href="#minerales" class="hover:text-doradoTierra transition-colors duration-200 whitespace-nowrap">Minerales</a>
-                <a href="#presenciales" class="hover:text-doradoTierra transition-colors duration-200 whitespace-nowrap">Sesiones</a>
-                <a href="#encuentros" class="hover:text-doradoTierra transition-colors duration-200 whitespace-nowrap">Quietud</a>
-                <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="hover:text-doradoTierra transition-colors duration-200 whitespace-nowrap">Libro</a>
-                <a href="#donaciones" class="hover:text-doradoTierra text-doradoTierra transition-colors duration-200 font-semibold flex items-center gap-1 whitespace-nowrap">
+    <!-- Navegación Adaptada a Móvil y Escritorio -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-cremaBase/95 border-b border-doradoMarco/40 shadow-[0_2px_15px_rgba(140,109,70,0.05)]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 sm:h-16 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center justify-between">
+                <a href="#" class="font-serif text-xl sm:text-2xl tracking-wide text-textoPrincipal font-semibold flex items-center gap-2">
+                    <span class="text-doradoMarco text-base">✦</span> Presencia y Armonía
+                </a>
+                <a href="https://wa.me/34603235386?text=Hola%20Sara,%20me%20gustar%C3%ADa%20pedir%20informaci%C3%B3n%20o%20reservar%20cita" 
+                   target="_blank" 
+                   class="sm:hidden inline-flex items-center gap-1 bg-burdeosSuave text-white text-[11px] font-medium px-3 py-1 rounded-full shadow-sm">
+                    <span>💬</span> Cita
+                </a>
+            </div>
+            
+            <!-- Enlaces organizados y accesibles en móvil -->
+            <div class="flex items-center space-x-3.5 sm:space-x-5 text-[11px] sm:text-xs font-medium tracking-wider uppercase text-textoSecundario overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+                <a href="#sobre-mi" class="hover:text-burdeosSuave transition-colors whitespace-nowrap">Sobre mí</a>
+                <a href="#servicios" class="hover:text-burdeosSuave transition-colors whitespace-nowrap">Servicios</a>
+                <a href="#minerales" class="hover:text-burdeosSuave transition-colors whitespace-nowrap">Minerales</a>
+                <a href="#presenciales" class="hover:text-burdeosSuave transition-colors whitespace-nowrap">Sesiones</a>
+                <a href="#encuentros" class="hover:text-burdeosSuave transition-colors whitespace-nowrap">Quietud</a>
+                <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="hover:text-burdeosSuave transition-colors whitespace-nowrap">Libro</a>
+                <a href="#donaciones" class="text-burdeosSuave font-semibold flex items-center gap-1 whitespace-nowrap">
                     <span>💛</span> Apoyo
                 </a>
             </div>
         </div>
     </nav>
 
-    <!-- Cabecera Principal / Hero -->
-    <header class="relative pt-16 pb-14 sm:pt-24 sm:pb-20 px-6 text-center border-b border-tierraBorde/40 bg-gradient-to-b from-rosaPastel/45 via-tierraSuave/40 to-arena">
-        <div class="max-w-3xl mx-auto space-y-4">
-            <span class="inline-block text-xs uppercase tracking-[0.25em] text-doradoTierra font-semibold bg-rosaPastel px-4 py-1.5 rounded-full border border-rosaBorde">
-                Acompañamiento, Energía y Bienestar
-            </span>
-            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-textoOscuro leading-[1.1]">
-                Presencia y Armonía
-            </h1>
-            <p class="font-sans font-light text-base sm:text-lg text-textoMute max-w-2xl mx-auto leading-relaxed pt-2">
-                El estrés del día a día, las prisas o ese vacío emocional que pesa sin avisar se van acumulando cuando no paras. Un espacio privado y presencial en Granada y alrededores para bajar el ritmo, soltar emociones retenidas y volver a escucharte sin depender de nadie.
-            </p>
+    <!-- Cabecera Principal / Hero con estética de la imagen -->
+    <header class="px-4 sm:px-6 pt-6 pb-8 sm:pt-12 sm:pb-12">
+        <div class="max-w-4xl mx-auto bg-white/85 backdrop-blur-sm border border-doradoMarco/60 rounded-3xl p-6 sm:p-12 shadow-[0_10px_35px_rgba(140,109,70,0.08)] marco-dorado text-center">
+            <div class="relative z-10 max-w-2xl mx-auto space-y-4 sm:space-y-5">
+                
+                <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-doradoOscuro font-semibold">
+                    Presencia y Armonía · Granada y Alrededores
+                </p>
+
+                <h1 class="font-serif text-2xl sm:text-4xl md:text-[2.75rem] font-semibold tracking-tight text-textoPrincipal leading-[1.2] uppercase">
+                    ¿Sientes bloqueo emocional, cansancio mental o una carga que no sabes explicar?
+                </h1>
+
+                <p class="font-serif italic text-xl sm:text-2xl text-burdeosSuave font-medium">
+                    Acompañamiento en Liberación Emocional y Limpieza Energética
+                </p>
+
+                <!-- Ornamento caligráfico dorado SVG -->
+                <div class="flex justify-center py-1" aria-hidden="true">
+                    <svg class="w-44 sm:w-56 h-5 text-doradoMarco" viewBox="0 0 220 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 10C40 10 55 3 80 10C95 14 105 14 110 10C115 14 125 14 140 10C165 3 180 10 210 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        <circle cx="110" cy="10" r="2.5" fill="currentColor"/>
+                        <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+                        <circle cx="210" cy="10" r="1.5" fill="currentColor"/>
+                    </svg>
+                </div>
+
+                <!-- Puntos clave de la imagen -->
+                <ul class="text-left max-w-lg mx-auto space-y-2.5 text-sm sm:text-base text-textoPrincipal font-light bg-acuarelaSuave/55 border border-doradoMarco/30 rounded-2xl p-4 sm:p-5">
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-burdeosSuave font-bold mt-0.5">•</span>
+                        <span>Un momento de calma para desconectar y soltar.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-burdeosSuave font-bold mt-0.5">•</span>
+                        <span><strong>Limpieza y canalización:</strong> trabajo energético con las manos para detectar y liberar bloqueos.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-burdeosSuave font-bold mt-0.5">•</span>
+                        <span>Sesiones individuales y personalizadas.</span>
+                    </li>
+                </ul>
+
+                <!-- Etiqueta estilo burdeos de la imagen -->
+                <div class="pt-1">
+                    <span class="inline-flex items-center justify-center gap-1.5 bg-burdeosSuave text-white text-xs sm:text-sm font-medium px-5 py-2 rounded-full shadow-sm">
+                        <span>📍</span> En sala privada (Granada) o a domicilio
+                    </span>
+                </div>
+
+                <!-- Botón directo WhatsApp -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="https://wa.me/34603235386?text=Hola%20Sara,%20me%20gustar%C3%ADa%20reservar%20mi%20cita%20o%20pedir%20informaci%C3%B3n" 
+                       target="_blank" 
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-sm">
+                        <span>💬</span> WhatsApp / Teléfono: 603 235 386
+                    </a>
+                    <a href="#servicios" 
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-acuarelaSuave text-textoPrincipal border border-doradoMarco/60 px-6 py-3 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all">
+                        Ver sesiones y tarifas
+                    </a>
+                </div>
+            </div>
         </div>
     </header>
 
     <!-- Contenedor Principal de Contenidos -->
-    <main class="max-w-4xl mx-auto px-5 sm:px-8 py-14 space-y-16">
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-12 sm:space-y-16">
 
         <!-- SECCIÓN 1: Sobre mí -->
-        <section id="sobre-mi" class="bg-white border border-tierraBorde rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.02)] transition-all duration-300">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                <div class="md:col-span-5">
-                    <div class="rounded-2xl overflow-hidden border border-rosaBorde bg-rosaPastel/35 shadow-sm">
+        <section id="sobre-mi" class="bg-white/90 border border-doradoMarco/50 rounded-3xl p-6 sm:p-11 shadow-[0_8px_30px_rgba(140,109,70,0.04)] marco-dorado">
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+                <div class="md:col-span-5 max-w-xs mx-auto md:max-w-none w-full">
+                    <div class="rounded-2xl overflow-hidden border border-doradoMarco/60 bg-acuarelaRosa/40 shadow-sm">
                         <img src="sobre-mi.jpg"
                              alt="Sara en un espacio tranquilo y acogedor"
                              class="w-full h-auto block object-cover">
                     </div>
                 </div>
 
-                <div class="md:col-span-7 space-y-4 text-left">
-                    <span class="text-xs font-semibold tracking-widest uppercase text-doradoTierra">Sobre mí</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl text-textoOscuro font-normal">
+                <div class="md:col-span-7 space-y-3.5 text-left">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-burdeosSuave">Sobre mí</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-textoPrincipal font-medium">
                         Sara
                     </h2>
-                    <p class="text-sm sm:text-base text-textoMute font-light leading-relaxed">
+                    <p class="text-sm sm:text-base text-textoSecundario font-light leading-relaxed">
                         Hola, soy Sara. Vivimos tan pendientes de todo que el estrés del día a día nos va cargando por dentro y poco a poco dejamos de escucharnos.
                     </p>
-                    <p class="text-sm sm:text-base text-textoMute font-light leading-relaxed">
-                        En mis sesiones ofrezco un espacio privado para parar, bajar el ritmo y observar con más claridad lo que está ocurriendo en tu vida. A veces hace falta hablar y soltar lo que llevas dentro; otras veces, guardar silencio. Trabajo con las energías y las frecuencias para ayudar a liberar el vacío emocional y las emociones que se quedan retenidas.
+                    <p class="text-sm sm:text-base text-textoSecundario font-light leading-relaxed">
+                        En mis sesiones ofrezco un espacio privado para parar, bajar el ritmo y observar con más claridad lo que está ocurriendo en tu vida. A veces hace falta hablar y soltar lo que llevas dentro; otras veces, guardar silencio. Trabajo con las energías, las manos y las frecuencias para ayudar a detectar y liberar bloqueos, el vacío emocional y las emociones que se quedan retenidas.
                     </p>
-                    <p class="text-sm sm:text-base text-textoMute font-light leading-relaxed">
+                    <p class="text-sm sm:text-base text-textoSecundario font-light leading-relaxed">
                         Mi intención no es que dependas de mí, sino acompañarte desde la verdad para que vuelvas a escucharte a ti. Muchas de las respuestas que buscas ya están dentro cuando baja el ruido.
                     </p>
-                    <p class="text-sm sm:text-base text-textoMute font-light leading-relaxed">
-                        También escribí <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="text-doradoTierra font-medium underline underline-offset-4 hover:text-doradoHover">Tiempo para ti</a> como un espacio de lectura pausada para esos momentos en los que necesitas parar, respirar y volver a tu centro.
+                    <p class="text-sm sm:text-base text-textoSecundario font-light leading-relaxed">
+                        También escribí <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="text-burdeosSuave font-medium underline underline-offset-4 hover:text-burdeosHover">Tiempo para ti</a> como un espacio de lectura pausada para esos momentos en los que necesitas parar, respirar y volver a tu centro.
                     </p>
                 </div>
             </div>
         </section>
 
         <!-- SECCIÓN 2: Catálogo de Servicios y Tarifas Claras -->
-        <section id="servicios" class="space-y-8">
-            <div class="text-center max-w-2xl mx-auto space-y-2">
-                <span class="text-xs font-semibold tracking-widest uppercase text-doradoTierra">Sesiones Privadas · 1 Sola Persona</span>
-                <h2 class="font-serif text-3xl sm:text-4xl text-textoOscuro font-normal">
+        <section id="servicios" class="space-y-6 sm:space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2 px-2">
+                <span class="text-xs font-semibold tracking-widest uppercase text-burdeosSuave">Sesiones Privadas · 1 Sola Persona</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-textoPrincipal font-medium">
                     Acompañamiento y Limpiezas Energéticas
                 </h2>
-                <p class="text-sm text-textoMute font-light">
-                    Espacios privados e individuales (para 1 sola persona), presenciales en Granada y alrededores. Ideales para regalarte este rato o regalarlo a quien necesite un respiro.
+                <p class="text-sm text-textoSecundario font-light">
+                    Espacios privados e individuales (para 1 sola persona), en sala privada en Granada o a domicilio en Granada y alrededores. Ideales para ti o para regalar.
                 </p>
             </div>
 
             <!-- Beneficios clave de las sesiones -->
-            <div class="bg-white border border-rosaBorde rounded-3xl p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.02)] space-y-4">
+            <div class="bg-white/90 border border-doradoMarco/50 rounded-3xl p-5 sm:p-8 shadow-[0_4px_20px_rgba(140,109,70,0.03)] space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h3 class="font-serif text-2xl text-textoOscuro font-normal">
+                    <h3 class="font-serif text-2xl text-textoPrincipal font-medium">
                         ¿En qué te ayudan estas sesiones?
                     </h3>
-                    <span class="text-xs text-textoOscuro font-medium bg-rosaPastel px-3.5 py-1 rounded-full border border-rosaBorde self-start sm:self-auto">
+                    <span class="text-xs text-white font-medium bg-burdeosSuave px-3.5 py-1 rounded-full self-start sm:self-auto">
                         🎁 Para ti o para regalar
                     </span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                    <div class="bg-rosaPastel/35 border border-rosaBorde/80 rounded-2xl p-4 space-y-1">
-                        <p class="font-semibold text-textoOscuro">Soltar emociones retenidas</p>
-                        <p class="text-textoMute font-light leading-relaxed">
-                            Ayudar a liberar cargas acumuladas, ese vacío emocional que pesa y aliviar la carga mental.
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm">
+                    <div class="bg-acuarelaSuave/70 border border-doradoMarco/40 rounded-2xl p-4 space-y-1">
+                        <p class="font-semibold text-textoPrincipal">Liberar bloqueos y cargas</p>
+                        <p class="text-textoSecundario font-light leading-relaxed">
+                            Trabajo energético con las manos para detectar y soltar emociones retenidas y aliviar la carga mental.
                         </p>
                     </div>
-                    <div class="bg-tierraSuave/60 border border-tierraBorde/80 rounded-2xl p-4 space-y-1">
-                        <p class="font-semibold text-textoOscuro">Frenar el estrés y recuperar la calma</p>
-                        <p class="text-textoMute font-light leading-relaxed">
+                    <div class="bg-tierraSuave/70 border border-doradoMarco/40 rounded-2xl p-4 space-y-1">
+                        <p class="font-semibold text-textoPrincipal">Desconectar y recuperar calma</p>
+                        <p class="text-textoSecundario font-light leading-relaxed">
                             Bajar el ritmo de las prisas diarias, hablar o estar en silencio y volver a sentir tranquilidad.
                         </p>
                     </div>
-                    <div class="bg-rosaPastel/35 border border-rosaBorde/80 rounded-2xl p-4 space-y-1">
-                        <p class="font-semibold text-textoOscuro">Ganar claridad sin dependencia</p>
-                        <p class="text-textoMute font-light leading-relaxed">
+                    <div class="bg-acuarelaSuave/70 border border-doradoMarco/40 rounded-2xl p-4 space-y-1">
+                        <p class="font-semibold text-textoPrincipal">Ganar claridad sin dependencia</p>
+                        <p class="text-textoSecundario font-light leading-relaxed">
                             Ver las cosas con más claridad y volver a escucharte a ti mismo, sin depender de nadie.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
 
-                <!-- Tarjeta 1: Sesión Individual de Acompañamiento y Energía -->
-                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-rosaBorde transition-all">
+                <!-- Tarjeta 1: Sesión Individual de Acompañamiento y Energía (REBAJADA A 35 €) -->
+                <article class="bg-white/95 border border-doradoMarco/55 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(140,109,70,0.04)] hover:border-burdeosSuave/60 transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-3xl bg-rosaPastel/60 p-2.5 rounded-2xl border border-rosaBorde/60">🌿</span>
-                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-rosaPastel/70 rounded-full text-textoOscuro border border-rosaBorde/70">Privada · 1 Persona</span>
+                            <span class="text-2xl sm:text-3xl bg-acuarelaRosa/70 p-2.5 rounded-2xl border border-doradoMarco/40">🌿</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-burdeosSuave text-white rounded-full">Privada · 1 Persona</span>
                         </div>
-                        <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
-                            Sesión Individual de Acompañamiento y Energía
+                        <h3 class="font-serif text-2xl text-textoPrincipal font-medium mb-2">
+                            Acompañamiento en Liberación Emocional y Limpieza Energética
                         </h3>
-                        <p class="text-sm text-textoMute font-light leading-relaxed mb-4">
-                            Una hora privada (individual, para 1 sola persona) para bajar el ritmo, hablar o estar en silencio. Trabajo con las energías y las frecuencias para soltar emociones retenidas, aliviar el vacío emocional, frenar el estrés y volver a escucharte sin depender de nadie.
+                        <p class="text-sm text-textoSecundario font-light leading-relaxed mb-4">
+                            Una hora privada e individual para desconectar y soltar. Incluye limpieza y canalización (trabajo energético con las manos para detectar y liberar bloqueos) y espacio para hablar o guardar silencio.
                         </p>
-                        <div class="bg-rosaPastel/25 border border-rosaBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1.5 mb-6">
-                            <p>• <strong>Duración y formato:</strong> 1 hora · Privada (1 sola persona).</p>
-                            <p>• <strong>Precio sesión (Granada capital, sala o domicilio):</strong> <strong>45 €</strong> <span class="text-textoMute">(pueblos de alrededores: +5 € a 10 € según distancia)</span>.</p>
-                            <p>• <strong>Bono de 3 sesiones:</strong> <strong>120 €</strong> <span class="text-textoMute">(sale a 40 €/sesión · ideal para continuidad o tarjeta regalo)</span>.</p>
+                        <div class="bg-acuarelaSuave/60 border border-doradoMarco/45 rounded-xl p-3.5 text-xs text-textoPrincipal space-y-1.5 mb-6">
+                            <p>• <strong>Duración y formato:</strong> 1 hora · Privada y personalizada (1 sola persona).</p>
+                            <p>• <strong>Precio sesión (Granada capital, sala o domicilio):</strong> <strong class="text-burdeosSuave text-sm">35 €</strong> <span class="text-textoSecundario">(pueblos de alrededores: +5 € a 10 € según distancia)</span>.</p>
+                            <p>• <strong>Bono de 3 sesiones:</strong> <strong>95 €</strong> <span class="text-textoSecundario">(ideal para continuidad o tarjeta regalo)</span>.</p>
                         </div>
                     </div>
-                    <a href="https://wa.me/34603235386?text=Hola%20Sara,%20me%20gustar%C3%ADa%20reservar%20o%20regalar%20una%20sesi%C3%B3n%20individual%20privada%20de%20acompa%C3%B1amiento%20y%20energ%C3%ADa" 
+                    <a href="https://wa.me/34603235386?text=Hola%20Sara,%20me%20gustar%C3%ADa%20reservar%20o%20regalar%20una%20sesi%C3%B3n%20individual%20de%20liberaci%C3%B3n%20emocional%20y%20limpieza%20energ%C3%A9tica%20(35%20%E2%82%AC)" 
                        target="_blank" 
-                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
+                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-3 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
                         <span>💬</span> Reservar o regalar por WhatsApp
                     </a>
                 </article>
 
                 <!-- Tarjeta 2: Limpieza y Armonización Energética del Hogar -->
-                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-rosaBorde transition-all">
+                <article class="bg-white/95 border border-doradoMarco/55 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(140,109,70,0.04)] hover:border-burdeosSuave/60 transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl border border-tierraBorde">🏡</span>
-                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra border border-tierraBorde">A Domicilio</span>
+                            <span class="text-2xl sm:text-3xl bg-tierraSuave p-2.5 rounded-2xl border border-doradoMarco/40">🏡</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoOscuro border border-doradoMarco/45">A Domicilio</span>
                         </div>
-                        <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
+                        <h3 class="font-serif text-2xl text-textoPrincipal font-medium mb-2">
                             Limpieza y Armonización Energética del Hogar
                         </h3>
-                        <p class="text-sm text-textoMute font-light leading-relaxed mb-4">
+                        <p class="text-sm text-textoSecundario font-light leading-relaxed mb-4">
                             Limpieza energética presencial para aligerar, renovar y devolver la tranquilidad a tu vivienda. Los hogares acumulan el estrés del día a día, tensiones o cargas ambientales que dificultan descansar con calma.
                         </p>
-                        <div class="bg-tierraSuave/50 border border-tierraBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1.5 mb-6">
+                        <div class="bg-tierraSuave/65 border border-doradoMarco/45 rounded-xl p-3.5 text-xs text-textoPrincipal space-y-1.5 mb-6">
                             <p>• <strong>Pisos y apartamentos (Granada capital):</strong> <strong>65 €</strong>.</p>
                             <p>• <strong>Casas grandes o chalets (Granada capital):</strong> <strong>85 €</strong>.</p>
-                            <p>• <strong>Pueblos de alrededores:</strong> +5 € a 10 € según distancia <span class="text-textoMute">(materiales incluidos)</span>.</p>
+                            <p>• <strong>Pueblos de alrededores:</strong> +5 € a 10 € según distancia <span class="text-textoSecundario">(materiales incluidos)</span>.</p>
                         </div>
                     </div>
                     <a href="https://wa.me/34603235386?text=Hola%20Sara,%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20para%20la%20limpieza%20energ%C3%A9tica%20de%20mi%20hogar" 
                        target="_blank" 
-                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
+                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-3 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
                         <span>💬</span> Reservar limpieza energética por WhatsApp
                     </a>
                 </article>
 
-                <!-- Tarjeta 3: Limpieza Energética Tradicional con Huevo -->
-                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-rosaBorde transition-all">
+                <!-- Tarjeta 3: Limpieza Energética Tradicional con Huevo (REBAJADA A 35 €) -->
+                <article class="bg-white/95 border border-doradoMarco/55 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(140,109,70,0.04)] hover:border-burdeosSuave/60 transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-3xl bg-rosaPastel/60 p-2.5 rounded-2xl border border-rosaBorde/60">🥚</span>
-                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-rosaPastel/70 rounded-full text-textoOscuro border border-rosaBorde/70">Privada · 1 Persona</span>
+                            <span class="text-2xl sm:text-3xl bg-acuarelaRosa/70 p-2.5 rounded-2xl border border-doradoMarco/40">🥚</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-burdeosSuave text-white rounded-full">Privada · 1 Persona</span>
                         </div>
-                        <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
+                        <h3 class="font-serif text-2xl text-textoPrincipal font-medium mb-2">
                             Limpieza Energética Tradicional con Huevo
                         </h3>
-                        <p class="text-sm text-textoMute font-light leading-relaxed mb-4">
+                        <p class="text-sm text-textoSecundario font-light leading-relaxed mb-4">
                             Práctica tradicional enfocada en descargar la pesadez, el cansancio acumulado o las emociones retenidas que se sienten como un peso difícil de soltar.
                         </p>
-                        <div class="bg-rosaPastel/25 border border-rosaBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1.5 mb-6">
+                        <div class="bg-acuarelaSuave/60 border border-doradoMarco/45 rounded-xl p-3.5 text-xs text-textoPrincipal space-y-1.5 mb-6">
                             <p>• <strong>Formato:</strong> Sesión privada e individual (1 sola persona).</p>
-                            <p>• <strong>Precio sesión (Granada capital, sala o domicilio):</strong> <strong>45 €</strong> <span class="text-textoMute">(materiales incluidos)</span>.</p>
+                            <p>• <strong>Precio sesión (Granada capital, sala o domicilio):</strong> <strong class="text-burdeosSuave text-sm">35 €</strong> <span class="text-textoSecundario">(materiales incluidos)</span>.</p>
                             <p>• <strong>Pueblos de alrededores:</strong> +5 € a 10 € según distancia.</p>
                         </div>
                     </div>
-                    <a href="https://wa.me/34603235386?text=Hola%20Sara,%20quiero%20pedir%20cita%20para%20una%20limpieza%20energ%C3%A9tica%20con%20huevo" 
+                    <a href="https://wa.me/34603235386?text=Hola%20Sara,%20quiero%20pedir%20cita%20para%20una%20limpieza%20energ%C3%A9tica%20con%20huevo%20(35%20%E2%82%AC)" 
                        target="_blank" 
-                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
+                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-3 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
                         <span>💬</span> Reservar por WhatsApp
                     </a>
                 </article>
 
-                <!-- Tarjeta 4: Preparación y Envío de Piedras -->
-                <article class="bg-white border border-tierraBorde rounded-3xl p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-rosaBorde transition-all">
+                <!-- Tarjeta 4: Preparación y Envío de Piedras (SIN PRECIOS) -->
+                <article class="bg-white/95 border border-doradoMarco/55 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(140,109,70,0.04)] hover:border-burdeosSuave/60 transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-3xl bg-tierraSuave p-2.5 rounded-2xl border border-tierraBorde">💎</span>
-                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoTierra border border-tierraBorde">A Medida / Envío</span>
+                            <span class="text-2xl sm:text-3xl bg-tierraSuave p-2.5 rounded-2xl border border-doradoMarco/40">💎</span>
+                            <span class="text-[11px] font-medium tracking-wide uppercase px-3 py-1 bg-tierraSuave rounded-full text-doradoOscuro border border-doradoMarco/45">A Medida / Envío</span>
                         </div>
-                        <h3 class="font-serif text-2xl text-textoOscuro font-normal mb-2">
+                        <h3 class="font-serif text-2xl text-textoPrincipal font-medium mb-2">
                             Preparación y Envío de Piedras
                         </h3>
-                        <p class="text-sm text-textoMute font-light leading-relaxed mb-4">
+                        <p class="text-sm text-textoSecundario font-light leading-relaxed mb-4">
                             Elijo, limpio y preparo el mineral según lo que necesites en este momento (calma, descanso, enfoque o acompañar el estrés del día a día) y te lo envío listo para usar.
                         </p>
-                        <div class="bg-tierraSuave/50 border border-tierraBorde/70 rounded-xl p-3.5 text-xs text-textoOscuro space-y-1.5 mb-6">
-                            <p>• <strong>Mineral preparado:</strong> Desde <strong>20 €</strong> <span class="text-textoMute">(según el mineral elegido + envío)</span>.</p>
-                            <p>• <strong>Puesta a punto de tus piedras:</strong> <strong>15 €</strong> <span class="text-textoMute">(limpieza energética y preparación)</span>.</p>
+                        <div class="bg-tierraSuave/65 border border-doradoMarco/45 rounded-xl p-3.5 text-xs text-textoPrincipal space-y-1.5 mb-6">
+                            <p>• <strong>Mineral preparado a medida:</strong> Selección personalizada según tu momento y envío o entrega.</p>
+                            <p>• <strong>Puesta a punto de tus piedras:</strong> Limpieza energética y preparación de los minerales que ya tengas.</p>
                             <p>• <strong>Opción:</strong> También disponible para regalar.</p>
                         </div>
                     </div>
-                    <a href="https://wa.me/34603235386?text=Hola%20Sara,%20me%20gustar%C3%ADa%20encargar%20una%20piedra%20preparada" 
+                    <a href="https://wa.me/34603235386?text=Hola%20Sara,%20me%20gustar%C3%ADa%20consultar%20por%20una%20piedra%20preparada" 
                        target="_blank" 
-                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
+                       class="w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white py-3 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
                         <span>💬</span> Consultar por WhatsApp
                     </a>
                 </article>
@@ -267,333 +355,337 @@
             </div>
         </section>
 
-        <!-- SECCIÓN 2.5: Minerales como Apoyo -->
-        <section id="minerales" class="bg-white border border-tierraBorde rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.02)] space-y-8 transition-all duration-300">
-            <div class="space-y-3">
-                <span class="text-xs font-semibold tracking-widest uppercase text-doradoTierra">Trabajo Personalizado con Minerales</span>
-                <h2 class="font-serif text-3xl sm:text-4xl text-textoOscuro font-normal">
-                    Los minerales como apoyo en tu día a día
-                </h2>
-                <p class="text-sm sm:text-base text-textoMute font-light leading-relaxed">
-                    Los minerales se forman en la Tierra durante millones de años y mantienen una estructura estable. Frente a las prisas, el estrés del día a día o las emociones retenidas, un mineral bien elegido y preparado puede servirte como un recordatorio sereno para bajar el ritmo y volver a escucharte.
-                </p>
-            </div>
+        <!-- SECCIÓN 2.5: Minerales como Apoyo (SIN PRECIOS) -->
+        <section id="minerales" class="bg-white/90 border border-doradoMarco/50 rounded-3xl p-6 sm:p-11 shadow-[0_8px_30px_rgba(140,109,70,0.04)] marco-dorado space-y-7">
+            <div class="relative z-10 space-y-7">
+                <div class="space-y-2.5">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-burdeosSuave">Trabajo Personalizado con Minerales</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-textoPrincipal font-medium">
+                        Los minerales como apoyo en tu día a día
+                    </h2>
+                    <p class="text-sm sm:text-base text-textoSecundario font-light leading-relaxed">
+                        Los minerales se forman en la Tierra durante millones de años y mantienen una estructura estable. Frente a las prisas, el estrés del día a día o las emociones retenidas, un mineral bien elegido y preparado puede servirte como un recordatorio sereno para bajar el ritmo y volver a escucharte.
+                    </p>
+                </div>
 
-            <!-- Qué podemos trabajar juntos a través de los minerales -->
-            <div class="space-y-4">
-                <h3 class="font-serif text-2xl text-textoOscuro font-normal">
-                    Ámbitos en los que pueden acompañarte
-                </h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                    <div class="bg-rosaPastel/35 border border-rosaBorde/80 rounded-2xl p-5 space-y-1.5">
-                        <p class="font-semibold text-textoOscuro">🤍 Vínculos y emociones retenidas</p>
-                        <p class="text-textoMute font-light leading-relaxed">
-                            Para suavizar cargas del pasado, aliviar un vacío emocional y favorecer relaciones más tranquilas y honestas.
-                        </p>
-                    </div>
-                    <div class="bg-tierraSuave/50 border border-tierraBorde/80 rounded-2xl p-5 space-y-1.5">
-                        <p class="font-semibold text-textoOscuro">✨ Trabajo y claridad</p>
-                        <p class="text-textoMute font-light leading-relaxed">
-                            Para ganar enfoque, despejar la carga mental y sostener tu ritmo en jornadas exigentes.
-                        </p>
-                    </div>
-                    <div class="bg-tierraSuave/50 border border-tierraBorde/80 rounded-2xl p-5 space-y-1.5">
-                        <p class="font-semibold text-textoOscuro">🌿 Calma y descanso</p>
-                        <p class="text-textoMute font-light leading-relaxed">
-                            Para frenar el estrés del día a día, bajar revoluciones y favorecer un descanso más sereno.
-                        </p>
-                    </div>
-                    <div class="bg-rosaPastel/35 border border-rosaBorde/80 rounded-2xl p-5 space-y-1.5">
-                        <p class="font-semibold text-textoOscuro">🌱 Etapas de cambio</p>
-                        <p class="text-textoMute font-light leading-relaxed">
-                            Un apoyo sencillo y cercano en momentos de transición, maternidad o cambios personales.
-                        </p>
-                    </div>
-                    <div class="bg-tierraSuave/50 border border-tierraBorde/80 rounded-2xl p-5 space-y-1.5 md:col-span-2">
-                        <p class="font-semibold text-textoOscuro">☀️ Bienestar cotidiano</p>
-                        <p class="text-textoMute font-light leading-relaxed">
-                            Para acompañar tu rutina diaria y recordarte parar cuando notas que te pasas de vueltas. <span class="italic text-xs">(Nota: Es un complemento de bienestar y no sustituye la atención médica o psicológica profesional).</span>
-                        </p>
+                <!-- Qué podemos trabajar juntos a través de los minerales -->
+                <div class="space-y-3.5">
+                    <h3 class="font-serif text-2xl text-textoPrincipal font-medium">
+                        Ámbitos en los que pueden acompañarte
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+                        <div class="bg-acuarelaSuave/70 border border-doradoMarco/40 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                            <p class="font-semibold text-textoPrincipal">🤍 Vínculos y emociones retenidas</p>
+                            <p class="text-textoSecundario font-light leading-relaxed">
+                                Para suavizar cargas del pasado, aliviar un vacío emocional y favorecer relaciones más tranquilas y honestas.
+                            </p>
+                        </div>
+                        <div class="bg-tierraSuave/65 border border-doradoMarco/40 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                            <p class="font-semibold text-textoPrincipal">✨ Trabajo y claridad</p>
+                            <p class="text-textoSecundario font-light leading-relaxed">
+                                Para ganar enfoque, despejar la carga mental y sostener tu ritmo en jornadas exigentes.
+                            </p>
+                        </div>
+                        <div class="bg-tierraSuave/65 border border-doradoMarco/40 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                            <p class="font-semibold text-textoPrincipal">🌿 Calma y descanso</p>
+                            <p class="text-textoSecundario font-light leading-relaxed">
+                                Para frenar el estrés del día a día, bajar revoluciones y favorecer un descanso más sereno.
+                            </p>
+                        </div>
+                        <div class="bg-acuarelaSuave/70 border border-doradoMarco/40 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                            <p class="font-semibold text-textoPrincipal">🌱 Etapas de cambio</p>
+                            <p class="text-textoSecundario font-light leading-relaxed">
+                                Un apoyo sencillo y cercano en momentos de transición, maternidad o cambios personales.
+                            </p>
+                        </div>
+                        <div class="bg-tierraSuave/65 border border-doradoMarco/40 rounded-2xl p-4 sm:p-5 space-y-1.5 md:col-span-2">
+                            <p class="font-semibold text-textoPrincipal">☀️ Bienestar cotidiano</p>
+                            <p class="text-textoSecundario font-light leading-relaxed">
+                                Para acompañar tu rutina diaria y recordarte parar cuando notas que te pasas de vueltas. <span class="italic text-xs">(Acompañamiento orientado al bienestar personal y la relajación. No sustituye ningún tratamiento médico ni psicológico).</span>
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Trabajo personalizado realizado por Sara -->
-            <div class="bg-rosaPastel/30 border border-rosaBorde rounded-2xl p-6 space-y-2.5">
-                <h3 class="font-serif text-2xl text-textoOscuro font-normal">
-                    Preparado a medida para lo que necesitas hoy
-                </h3>
-                <p class="text-sm text-textoMute font-light leading-relaxed">
-                    Limpio y preparo energéticamente cada mineral de forma individual según lo que me cuentes que estás viviendo, para que tengas un apoyo listo para usar o regalar.
-                </p>
-            </div>
+                <!-- Trabajo personalizado realizado por Sara -->
+                <div class="bg-acuarelaSuave/65 border border-doradoMarco/45 rounded-2xl p-5 sm:p-6 space-y-2">
+                    <h3 class="font-serif text-2xl text-textoPrincipal font-medium">
+                        Preparado a medida para lo que necesitas hoy
+                    </h3>
+                    <p class="text-sm text-textoSecundario font-light leading-relaxed">
+                        Limpio y preparo energéticamente cada mineral de forma individual según lo que me cuentes que estás viviendo, para que tengas un apoyo listo para usar o regalar.
+                    </p>
+                </div>
 
-            <!-- Dos modalidades de encargo -->
-            <div class="space-y-4">
-                <h3 class="font-serif text-2xl text-textoOscuro font-normal">
-                    Dos formas de pedirlo
-                </h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                    <div class="border border-tierraBorde rounded-2xl p-5 space-y-1.5 bg-arena/40">
-                        <p class="font-semibold text-doradoTierra">1. Encargo de mineral nuevo (desde 20 €)</p>
-                        <p class="text-textoMute font-light leading-relaxed">
-                            Me cuentas qué necesitas, elijo y preparo el mineral adecuado para ti (o para regalar) y lo coordinamos para entrega o envío.
-                        </p>
-                    </div>
-                    <div class="border border-tierraBorde rounded-2xl p-5 space-y-1.5 bg-arena/40">
-                        <p class="font-semibold text-doradoTierra">2. Limpieza energética y puesta a punto de tus piedras (15 €)</p>
-                        <p class="text-textoMute font-light leading-relaxed">
-                            Si ya tienes minerales en casa y sientes que están cargados o apagados, los revisamos y los dejamos limpios y listos de nuevo.
-                        </p>
+                <!-- Dos modalidades de encargo (SIN PRECIOS) -->
+                <div class="space-y-3.5">
+                    <h3 class="font-serif text-2xl text-textoPrincipal font-medium">
+                        Dos formas de pedirlo
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+                        <div class="border border-doradoMarco/45 rounded-2xl p-4 sm:p-5 space-y-1.5 bg-cremaBase/70">
+                            <p class="font-semibold text-burdeosSuave">1. Encargo de mineral nuevo a medida</p>
+                            <p class="text-textoSecundario font-light leading-relaxed">
+                                Me cuentas qué necesitas, elijo y preparo el mineral adecuado para ti (o para regalar) y lo coordinamos para entrega o envío.
+                            </p>
+                        </div>
+                        <div class="border border-doradoMarco/45 rounded-2xl p-4 sm:p-5 space-y-1.5 bg-cremaBase/70">
+                            <p class="font-semibold text-burdeosSuave">2. Limpieza energética y puesta a punto de tus piedras</p>
+                            <p class="text-textoSecundario font-light leading-relaxed">
+                                Si ya tienes minerales en casa y sientes que están cargados o apagados, los revisamos y los dejamos limpios y listos de nuevo.
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Llamada a la acción WhatsApp -->
-            <div class="pt-4 border-t border-tierraBorde flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p class="text-sm text-textoOscuro font-light">
-                    📲 <strong>¿Quieres pedir uno para ti o para regalar?</strong> Escríbeme por WhatsApp y lo vemos con calma.
-                </p>
-                <a href="https://wa.me/34603235386?text=Hola%20Sara,%20quiero%20consultar%20por%20un%20mineral%20preparado%20o%20para%20regalar" 
-                   target="_blank" 
-                   class="shrink-0 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-sm">
-                    <span>💬</span> Consultar por WhatsApp
-                </a>
+                <!-- Llamada a la acción WhatsApp -->
+                <div class="pt-4 border-t border-doradoMarco/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p class="text-sm text-textoPrincipal font-light">
+                        📲 <strong>¿Quieres pedir uno para ti o para regalar?</strong> Escríbeme por WhatsApp y lo vemos con calma.
+                    </p>
+                    <a href="https://wa.me/34603235386?text=Hola%20Sara,%20quiero%20consultar%20por%20un%20mineral%20preparado%20o%20para%20regalar" 
+                       target="_blank" 
+                       class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-sm">
+                        <span>💬</span> Consultar por WhatsApp
+                    </a>
+                </div>
             </div>
         </section>
 
-        <!-- SECCIÓN 2.8: Cómo son mis sesiones presenciales -->
-        <section id="presenciales" class="bg-white border border-tierraBorde rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.02)] space-y-8 transition-all duration-300">
-            <div class="space-y-3">
-                <span class="text-xs font-semibold tracking-widest uppercase text-doradoTierra">Granada y Alrededores · Privados (1 Persona)</span>
-                <h2 class="font-serif text-3xl sm:text-4xl text-textoOscuro font-normal">
-                    Cómo son mis sesiones presenciales
-                </h2>
-                <p class="text-sm sm:text-base text-textoMute font-light leading-relaxed">
-                    Son sesiones presenciales privadas (individuales, para 1 sola persona), pensadas para parar, bajar el ritmo y mirar con más claridad qué está pasando en tu vida. Se realizan en Granada y alrededores (en sala o a domicilio), y también puedes regalarlas.
-                </p>
-            </div>
-
-            <div class="space-y-6">
-                <!-- 1. Acompañamiento Individual y Energético -->
-                <article class="bg-rosaPastel/25 border border-rosaBorde/80 rounded-2xl p-6 sm:p-7 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="font-serif text-2xl text-textoOscuro font-normal">
-                            1. Sesión Privada de Acompañamiento y Energía (1 Hora)
-                        </h3>
-                        <span class="self-start sm:self-auto text-[11px] font-medium uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-rosaBorde text-textoOscuro">
-                            45 € · Bono 3: 120 €
-                        </span>
-                    </div>
-                    <p class="text-sm text-textoMute font-light leading-relaxed">
-                        El estrés del día a día, las prisas o ese vacío emocional que pesa sin avisar se van acumulando cuando no paras. Aquí tienes una hora privada, solo para ti, para bajar el ritmo, hablar o estar en silencio.
+        <!-- SECCIÓN 2.8: Cómo son mis sesiones presenciales (REBAJADAS A 35 €) -->
+        <section id="presenciales" class="bg-white/90 border border-doradoMarco/50 rounded-3xl p-6 sm:p-11 shadow-[0_8px_30px_rgba(140,109,70,0.04)] marco-dorado">
+            <div class="relative z-10 space-y-7">
+                <div class="space-y-2.5">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-burdeosSuave">En Sala Privada (Granada) o a Domicilio</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-textoPrincipal font-medium">
+                        Cómo son mis sesiones presenciales
+                    </h2>
+                    <p class="text-sm sm:text-base text-textoSecundario font-light leading-relaxed">
+                        Son sesiones presenciales privadas (individuales, para 1 sola persona), pensadas para desconectar, soltar bloqueos y mirar con más claridad qué está pasando en tu vida. Se realizan en sala privada en Granada o a domicilio en Granada y alrededores, y también puedes regalarlas.
                     </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm pt-1">
-                        <div class="bg-white/85 border border-tierraBorde/70 rounded-xl p-4 space-y-1">
-                            <p class="font-semibold text-textoOscuro">¿Cómo se vive la sesión?</p>
-                            <p class="text-textoMute font-light leading-relaxed">
-                                A veces hace falta hablar y soltar lo que llevas dentro; otras veces, guardar silencio. Trabajo con las energías y las frecuencias para ayudar a soltar emociones retenidas, aliviar el vacío emocional y darte cuenta de cosas que llevabas tiempo sin ver.
-                            </p>
-                        </div>
-                        <div class="bg-white/85 border border-tierraBorde/70 rounded-xl p-4 space-y-1">
-                            <p class="font-semibold text-doradoTierra">Qué te llevas y opciones</p>
-                            <p class="text-textoMute font-light leading-relaxed">
-                                Aliviar la carga mental, frenar el estrés, recuperar la calma, ganar claridad y volver a escucharte sin depender de mí. <strong>45 € en Granada capital</strong> (sala o domicilio; alrededores +5 € a 10 €). Disponible en <strong>bono de 3 sesiones (120 €)</strong> o <strong>tarjeta regalo</strong>.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="pt-2">
-                        <a href="https://wa.me/34603235386?text=Hola%20Sara,%20me%20gustar%C3%ADa%20reservar%20o%20regalar%20una%20sesi%C3%B3n%20privada%20de%201%20hora" 
-                           target="_blank" 
-                           class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
-                            <span>💬</span> Reservar o regalar sesión (45 €)
-                        </a>
-                    </div>
-                </article>
+                </div>
 
-                <!-- 2. Limpieza Energética con Huevo -->
-                <article class="bg-tierraSuave/40 border border-tierraBorde rounded-2xl p-6 sm:p-7 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="font-serif text-2xl text-textoOscuro font-normal">
-                            2. Limpieza Energética Tradicional con Huevo
-                        </h3>
-                        <span class="self-start sm:self-auto text-[11px] font-medium uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-tierraBorde text-doradoTierra">
-                            45 € · Privada (1 Persona)
-                        </span>
-                    </div>
-                    <p class="text-sm text-textoMute font-light leading-relaxed">
-                        Una práctica tradicional sencilla y directa para descargar esa pesadez, el cansancio del día a día o las emociones retenidas cuando sientes que llevas demasiado encima.
+                <div class="space-y-5">
+                    <!-- 1. Acompañamiento Individual y Energético -->
+                    <article class="bg-acuarelaSuave/60 border border-doradoMarco/45 rounded-2xl p-5 sm:p-7 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h3 class="font-serif text-xl sm:text-2xl text-textoPrincipal font-medium">
+                                1. Liberación Emocional y Limpieza Energética (1 Hora)
+                            </h3>
+                            <span class="self-start sm:self-auto text-xs font-semibold uppercase tracking-wider px-3.5 py-1 rounded-full bg-burdeosSuave text-white">
+                                35 € · Bono 3: 95 €
+                            </span>
+                        </div>
+                        <p class="text-sm text-textoSecundario font-light leading-relaxed">
+                            ¿Sientes bloqueo emocional, cansancio mental o una carga que no sabes explicar? Aquí tienes una hora privada, solo para ti, como un momento de calma para desconectar y soltar.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm pt-1">
+                            <div class="bg-white/90 border border-doradoMarco/35 rounded-xl p-4 space-y-1">
+                                <p class="font-semibold text-textoPrincipal">¿Cómo se vive la sesión?</p>
+                                <p class="text-textoSecundario font-light leading-relaxed">
+                                    Realizamos limpieza y canalización mediante trabajo energético con las manos para detectar y liberar bloqueos, combinándolo con espacio para hablar o guardar silencio según necesites.
+                                </p>
+                            </div>
+                            <div class="bg-white/90 border border-doradoMarco/35 rounded-xl p-4 space-y-1">
+                                <p class="font-semibold text-burdeosSuave">Qué te llevas y opciones</p>
+                                <p class="text-textoSecundario font-light leading-relaxed">
+                                    Aliviar la carga mental, frenar el estrés, recuperar la calma y volver a escucharte sin depender de mí. <strong>35 € en Granada capital</strong> (sala privada o domicilio; alrededores +5 € a 10 €). Disponible en <strong>bono de 3 sesiones (95 €)</strong> o <strong>tarjeta regalo</strong>.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="pt-1">
+                            <a href="https://wa.me/34603235386?text=Hola%20Sara,%20me%20gustar%C3%ADa%20reservar%20o%20regalar%20una%20sesi%C3%B3n%20privada%20de%201%20hora%20(35%20%E2%82%AC)" 
+                               target="_blank" 
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
+                                <span>💬</span> Reservar o regalar sesión (35 €)
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 2. Limpieza Energética con Huevo -->
+                    <article class="bg-tierraSuave/60 border border-doradoMarco/45 rounded-2xl p-5 sm:p-7 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h3 class="font-serif text-xl sm:text-2xl text-textoPrincipal font-medium">
+                                2. Limpieza Energética Tradicional con Huevo
+                            </h3>
+                            <span class="self-start sm:self-auto text-xs font-semibold uppercase tracking-wider px-3.5 py-1 rounded-full bg-burdeosSuave text-white">
+                                35 € · Privada (1 Persona)
+                            </span>
+                        </div>
+                        <p class="text-sm text-textoSecundario font-light leading-relaxed">
+                            Una práctica tradicional sencilla y directa para descargar esa pesadez, el cansancio del día a día o las emociones retenidas cuando sientes que llevas demasiado encima.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm pt-1">
+                            <div class="bg-white/90 border border-doradoMarco/35 rounded-xl p-4 space-y-1">
+                                <p class="font-semibold text-textoPrincipal">¿En qué consiste?</p>
+                                <p class="text-textoSecundario font-light leading-relaxed">
+                                    En una sesión individual y tranquila, se realiza el recorrido tradicional con el huevo con calma y respeto, buscando descargar lo que se siente cargado o estancado.
+                                </p>
+                            </div>
+                            <div class="bg-white/90 border border-doradoMarco/35 rounded-xl p-4 space-y-1">
+                                <p class="font-semibold text-burdeosSuave">Qué te llevas y tarifa</p>
+                                <p class="text-textoSecundario font-light leading-relaxed">
+                                    Mayor sensación de ligereza, alivio de la carga mental y un respiro para descansar con más calma. <strong>35 € en Granada capital</strong> (sala privada o domicilio, materiales incluidos; alrededores +5 € a 10 €).
+                                </p>
+                            </div>
+                        </div>
+                        <div class="pt-1">
+                            <a href="https://wa.me/34603235386?text=Hola%20Sara,%20quiero%20reservar%20una%20limpieza%20energ%C3%A9tica%20con%20huevo%20(35%20%E2%82%AC)" 
+                               target="_blank" 
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
+                                <span>💬</span> Reservar limpieza con huevo (35 €)
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 3. Limpieza y Armonización Energética de Hogares -->
+                    <article class="bg-tierraSuave/60 border border-doradoMarco/45 rounded-2xl p-5 sm:p-7 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h3 class="font-serif text-xl sm:text-2xl text-textoPrincipal font-medium">
+                                3. Limpieza y Armonización Energética de Hogares
+                            </h3>
+                            <span class="self-start sm:self-auto text-xs font-medium uppercase tracking-wider px-3.5 py-1 rounded-full bg-white border border-doradoMarco/60 text-doradoOscuro">
+                                65 € Pisos · 85 € Casas
+                            </span>
+                        </div>
+                        <p class="text-sm text-textoSecundario font-light leading-relaxed">
+                            Limpieza energética presencial para viviendas. En casa también se acumulan el estrés del día a día, los roces o el cansancio de quienes viven en ella. Cuando el ambiente se siente cargado o cuesta desconectar, ayuda parar y limpiar energéticamente el espacio.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm pt-1">
+                            <div class="bg-white/90 border border-doradoMarco/35 rounded-xl p-4 space-y-1">
+                                <p class="font-semibold text-textoPrincipal">¿En qué consiste?</p>
+                                <p class="text-textoSecundario font-light leading-relaxed">
+                                    Voy a la vivienda (en Granada y alrededores) para realizar una limpieza energética por todas las estancias con calma, descargar tensiones acumuladas y dejar un ambiente más ligero y tranquilo.
+                                </p>
+                            </div>
+                            <div class="bg-white/90 border border-doradoMarco/35 rounded-xl p-4 space-y-1">
+                                <p class="font-semibold text-burdeosSuave">Qué te llevas y tarifas</p>
+                                <p class="text-textoSecundario font-light leading-relaxed">
+                                    Sentir la casa más despejada y en calma, favoreciendo el descanso y un clima más sereno. <strong>65 € pisos</strong> y <strong>85 € casas grandes/chalets</strong> en Granada capital (alrededores +5 € a 10 €; materiales incluidos).
+                                </p>
+                            </div>
+                        </div>
+                        <div class="pt-1">
+                            <a href="https://wa.me/34603235386?text=Hola%20Sara,%20quiero%20pedir%20informaci%C3%B3n%20para%20la%20limpieza%20energ%C3%A9tica%20de%20mi%20hogar" 
+                               target="_blank" 
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
+                                <span>💬</span> Solicitar limpieza energética de hogar
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Cierre de Acompañamientos Presenciales -->
+                <div class="pt-4 border-t border-doradoMarco/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p class="text-sm text-textoPrincipal font-light">
+                        📲 <strong>¿Quieres reservar o regalar una sesión?</strong> Escríbeme por WhatsApp y cuadramos día y hora.
                     </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm pt-1">
-                        <div class="bg-white/80 border border-tierraBorde/70 rounded-xl p-4 space-y-1">
-                            <p class="font-semibold text-textoOscuro">¿En qué consiste?</p>
-                            <p class="text-textoMute font-light leading-relaxed">
-                                En una sesión individual y tranquila, se realiza el recorrido tradicional con el huevo con calma y respeto, buscando descargar lo que se siente cargado o estancado.
-                            </p>
-                        </div>
-                        <div class="bg-white/80 border border-tierraBorde/70 rounded-xl p-4 space-y-1">
-                            <p class="font-semibold text-doradoTierra">Qué te llevas y tarifa</p>
-                            <p class="text-textoMute font-light leading-relaxed">
-                                Mayor sensación de ligereza, alivio de la carga mental y un respiro para descansar con más calma. <strong>45 € en Granada capital</strong> (sala o domicilio, materiales incluidos; alrededores +5 € a 10 €).
-                            </p>
-                        </div>
-                    </div>
-                    <div class="pt-2">
-                        <a href="https://wa.me/34603235386?text=Hola%20Sara,%20quiero%20reservar%20una%20limpieza%20energ%C3%A9tica%20con%20huevo" 
-                           target="_blank" 
-                           class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
-                            <span>💬</span> Reservar limpieza con huevo (45 €)
-                        </a>
-                    </div>
-                </article>
-
-                <!-- 3. Limpieza y Armonización Energética de Hogares -->
-                <article class="bg-tierraSuave/40 border border-tierraBorde rounded-2xl p-6 sm:p-7 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="font-serif text-2xl text-textoOscuro font-normal">
-                            3. Limpieza y Armonización Energética de Hogares
-                        </h3>
-                        <span class="self-start sm:self-auto text-[11px] font-medium uppercase tracking-wider px-3 py-1 rounded-full bg-white border border-tierraBorde text-doradoTierra">
-                            65 € Pisos · 85 € Casas
-                        </span>
-                    </div>
-                    <p class="text-sm text-textoMute font-light leading-relaxed">
-                        Limpieza energética presencial para viviendas. En casa también se acumulan el estrés del día a día, los roces o el cansancio de quienes viven en ella. Cuando el ambiente se siente cargado o cuesta desconectar, ayuda parar y limpiar energéticamente el espacio.
-                    </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm pt-1">
-                        <div class="bg-white/80 border border-tierraBorde/70 rounded-xl p-4 space-y-1">
-                            <p class="font-semibold text-textoOscuro">¿En qué consiste?</p>
-                            <p class="text-textoMute font-light leading-relaxed">
-                                Voy a la vivienda (en Granada y alrededores) para realizar una limpieza energética por todas las estancias con calma, descargar tensiones acumuladas y dejar un ambiente más ligero y tranquilo.
-                            </p>
-                        </div>
-                        <div class="bg-white/80 border border-tierraBorde/70 rounded-xl p-4 space-y-1">
-                            <p class="font-semibold text-doradoTierra">Qué te llevas y tarifas</p>
-                            <p class="text-textoMute font-light leading-relaxed">
-                                Sentir la casa más despejada y en calma, favoreciendo el descanso y un clima más sereno. <strong>65 € pisos</strong> y <strong>85 € casas grandes/chalets</strong> en Granada capital (alrededores +5 € a 10 €; materiales incluidos).
-                            </p>
-                        </div>
-                    </div>
-                    <div class="pt-2">
-                        <a href="https://wa.me/34603235386?text=Hola%20Sara,%20quiero%20pedir%20informaci%C3%B3n%20para%20la%20limpieza%20energ%C3%A9tica%20de%20mi%20hogar" 
-                           target="_blank" 
-                           class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm">
-                            <span>💬</span> Solicitar limpieza energética de hogar
-                        </a>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Cierre de Acompañamientos Presenciales -->
-            <div class="pt-4 border-t border-tierraBorde flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p class="text-sm text-textoOscuro font-light">
-                    📲 <strong>¿Quieres reservar o regalar una sesión?</strong> Escríbeme por WhatsApp y cuadramos día y hora.
-                </p>
-                <a href="https://wa.me/34603235386?text=Hola%20Sara,%20me%20gustar%C3%ADa%20reservar%20una%20sesi%C3%B3n%20presencial" 
-                   target="_blank" 
-                   class="shrink-0 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-sm">
-                    <span>💬</span> Escribir por WhatsApp
-                </a>
+                    <a href="https://wa.me/34603235386?text=Hola%20Sara,%20me%20gustar%C3%ADa%20reservar%20una%20sesi%C3%B3n%20presencial" 
+                       target="_blank" 
+                       class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-sm">
+                        <span>💬</span> Escribir por WhatsApp
+                    </a>
+                </div>
             </div>
         </section>
 
         <!-- SECCIÓN 3: Silencio al Atardecer -->
-        <section id="encuentros" class="bg-white border border-tierraBorde rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.02)] relative overflow-hidden transition-all duration-300">
-            <div class="absolute top-0 left-0 w-1.5 h-full bg-rosaBorde"></div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                <div>
-                    <span class="text-xs font-semibold tracking-widest uppercase text-doradoTierra">Quietud y Presencia</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl text-textoOscuro mt-1 font-normal">
-                        Silencio al Atardecer
-                    </h2>
-                    <p class="text-sm text-doradoTierra italic font-serif">Inspiración para tu rato de calma y silencio en Granada</p>
-                </div>
-                <span class="self-start sm:self-auto bg-rosaPastel/60 text-textoOscuro text-xs font-semibold px-4 py-1.5 rounded-full border border-rosaBorde">
-                    Invitación Abierta y Laica
-                </span>
-            </div>
-
-            <div class="space-y-5 text-textoMute font-light text-base leading-relaxed">
-                <p class="text-lg text-textoOscuro font-serif italic">
-                    Una invitación abierta, laica y libre para acercarte a respirar y regalarte un tiempo de tranquilidad en Granada, sin exigencias ni formalidades.
-                </p>
-
-                <!-- Cuadro de dinámica y sin días fijos -->
-                <div class="bg-tierraSuave/70 border border-tierraBorde p-6 rounded-2xl text-sm space-y-2.5 text-textoOscuro">
-                    <p class="font-semibold text-doradoTierra flex items-center gap-2">
-                        <span>📅</span> ¿Cómo funciona y dónde ir?
-                    </p>
-                    <p>• <strong>Sin días fijos:</strong> No es un calendario obligatorio; es una invitación abierta para que vayas cuando lo sientas y te tomes tu propio rato de calma.</p>
-                    <p>• <strong>Lugar habitual:</strong> Mirador de San Miguel Alto (Granada).</p>
-                    <p>• <strong>Encuentros puntuales:</strong> De vez en cuando se comparte alguna convocatoria puntual desde Keda por si apetece coincidir en grupo.</p>
+        <section id="encuentros" class="bg-white/90 border border-doradoMarco/50 rounded-3xl p-6 sm:p-11 shadow-[0_8px_30px_rgba(140,109,70,0.04)] marco-dorado">
+            <div class="relative z-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-semibold tracking-widest uppercase text-burdeosSuave">Quietud y Presencia</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl text-textoPrincipal mt-1 font-medium">
+                            Silencio al Atardecer
+                        </h2>
+                        <p class="text-sm text-doradoOscuro italic font-serif">Inspiración para tu rato de calma y silencio en Granada</p>
+                    </div>
+                    <span class="self-start sm:self-auto bg-burdeosSuave text-white text-xs font-medium px-4 py-1.5 rounded-full">
+                        Invitación Abierta y Laica
+                    </span>
                 </div>
 
-                <div class="space-y-4 pt-2">
-                    <h3 class="font-serif text-xl text-textoOscuro font-medium">🔇 ¿Cómo vivir ese rato?</h3>
-                    <p>
-                        A veces sobran las palabras; aquí la propuesta es ir desde la <strong>presencia</strong> y el <strong>silencio</strong>, escuchándote a tu ritmo, sin charlas innecesarias ni postureo.
+                <div class="space-y-5 text-textoSecundario font-light text-sm sm:text-base leading-relaxed">
+                    <p class="text-base sm:text-lg text-textoPrincipal font-serif italic">
+                        Una invitación abierta, laica y libre para acercarte a respirar y regalarte un tiempo de tranquilidad en Granada, sin exigencias ni formalidades.
                     </p>
-                    <p>
-                        Tanto si vas por tu cuenta como si coincides con otras personas, la idea es respetar el espacio de cada uno y disfrutar de un rato tranquilo contigo mismo.
-                    </p>
+
+                    <!-- Cuadro de dinámica y sin días fijos -->
+                    <div class="bg-tierraSuave/70 border border-doradoMarco/45 p-5 sm:p-6 rounded-2xl text-sm space-y-2.5 text-textoPrincipal">
+                        <p class="font-semibold text-burdeosSuave flex items-center gap-2">
+                            <span>📅</span> ¿Cómo funciona y dónde ir?
+                        </p>
+                        <p>• <strong>Sin días fijos:</strong> No es un calendario obligatorio; es una invitación abierta para que vayas cuando lo sientas y te tomes tu propio rato de calma.</p>
+                        <p>• <strong>Lugar habitual:</strong> Mirador de San Miguel Alto (Granada).</p>
+                        <p>• <strong>Encuentros puntuales:</strong> De vez en cuando se comparte alguna convocatoria puntual desde Keda por si apetece coincidir en grupo.</p>
+                    </div>
+
+                    <div class="space-y-3 pt-1">
+                        <h3 class="font-serif text-xl text-textoPrincipal font-medium">🔇 ¿Cómo vivir ese rato?</h3>
+                        <p>
+                            A veces sobran las palabras; aquí la propuesta es ir desde la <strong>presencia</strong> y el <strong>silencio</strong>, escuchándote a tu ritmo, sin charlas innecesarias ni postureo.
+                        </p>
+                        <p>
+                            Tanto si vas por tu cuenta como si coincides con otras personas, la idea es respetar el espacio de cada uno y disfrutar de un rato tranquilo contigo mismo.
+                        </p>
+                    </div>
+
+                    <div class="border-t border-doradoMarco/35 pt-4 space-y-2 text-sm">
+                        <p>
+                            <strong>🌧️ Si el tiempo no acompaña:</strong> Si llueve o prefieres quedarte en casa, puedes encender una vela y regalarte ese mismo rato de quietud y respiración en tu hogar.
+                        </p>
+                        <p>
+                            <strong>📖 Para acompañar tu calma:</strong> También tienes mi libro <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="text-burdeosSuave font-medium underline underline-offset-4 hover:text-burdeosHover">Tiempo para ti</a> como apoyo para parar y escucharte.
+                        </p>
+                    </div>
                 </div>
 
-                <div class="border-t border-tierraBorde/70 pt-4 space-y-2 text-sm">
-                    <p>
-                        <strong>🌧️ Si el tiempo no acompaña:</strong> Si llueve o prefieres quedarte en casa, puedes encender una vela y regalarte ese mismo rato de quietud y respiración en tu hogar.
-                    </p>
-                    <p>
-                        <strong>📖 Para acompañar tu calma:</strong> También tienes mi libro <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="text-doradoTierra font-medium underline underline-offset-4 hover:text-doradoHover">Tiempo para ti</a> como apoyo para parar y escucharte.
-                    </p>
+                <!-- Botones de Acción -->
+                <div class="mt-7 pt-5 border-t border-doradoMarco/35 flex flex-col sm:flex-row items-center justify-between gap-3.5">
+                    <a href="https://www.keda.social/u/0032fe2c-a400-41ba-881e-999b191202e9" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-doradoOscuro hover:bg-doradoHover text-white px-6 py-3 rounded-full text-xs sm:text-sm font-medium transition-all shadow-sm">
+                        <span>📅</span> Ver encuentros en Keda Social
+                    </a>
+                    <a href="https://wa.me/34603235386?text=Hola,%20me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20Silencio%20al%20Atardecer" 
+                       target="_blank" 
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-6 py-3 rounded-full text-xs sm:text-sm font-medium transition-all shadow-sm">
+                        <span>💬</span> Consultar dudas por WhatsApp
+                    </a>
                 </div>
-            </div>
-
-            <!-- Botones de Acción -->
-            <div class="mt-8 pt-6 border-t border-tierraBorde flex flex-wrap items-center justify-between gap-4">
-                <a href="https://www.keda.social/u/0032fe2c-a400-41ba-881e-999b191202e9" 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 bg-doradoTierra hover:bg-doradoHover text-white px-6 py-3 rounded-full text-sm font-medium transition-all shadow-sm">
-                    <span>📅</span> Ver si hay algún encuentro en Keda Social
-                </a>
-                <a href="https://wa.me/34603235386?text=Hola,%20me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20Silencio%20al%20Atardecer" 
-                   target="_blank" 
-                   class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsappHover text-white px-6 py-3 rounded-full text-sm font-medium transition-all shadow-sm">
-                    <span>💬</span> Consultar dudas por WhatsApp
-                </a>
             </div>
         </section>
 
         <!-- SECCIÓN 4: Apoyo Libre para los Encuentros Abiertos -->
-        <section id="donaciones" class="bg-gradient-to-b from-white via-rosaPastel/20 to-tierraSuave/70 border-2 border-dashed border-rosaBorde rounded-3xl p-8 sm:p-12 shadow-[0_12px_40px_rgba(0,0,0,0.03)] text-center relative">
-            <div class="max-w-2xl mx-auto space-y-6">
-                <span class="inline-block text-xs font-semibold tracking-widest uppercase text-textoOscuro bg-rosaPastel/80 px-4 py-1 rounded-full border border-rosaBorde">
+        <section id="donaciones" class="bg-gradient-to-b from-white/95 via-acuarelaSuave/45 to-tierraSuave/70 border border-doradoMarco/60 rounded-3xl p-6 sm:p-11 shadow-[0_12px_40px_rgba(140,109,70,0.05)] marco-dorado text-center">
+            <div class="relative z-10 max-w-2xl mx-auto space-y-5">
+                <span class="inline-block text-xs font-semibold tracking-widest uppercase text-white bg-burdeosSuave px-4 py-1 rounded-full">
                     Sostén y Gratitud
                 </span>
 
-                <h2 class="font-serif text-3xl sm:text-4xl text-textoOscuro font-normal">
+                <h2 class="font-serif text-3xl sm:text-4xl text-textoPrincipal font-medium">
                     Apoyo Libre al Espacio Abierto
                 </h2>
 
-                <p class="text-sm sm:text-base text-textoMute font-light leading-relaxed">
+                <p class="text-sm sm:text-base text-textoSecundario font-light leading-relaxed">
                     Si te resuena mi contenido, los ratos abiertos de silencio en el mirador o quieres apoyar libremente esta labor, puedes hacerlo a través de los siguientes canales:
                 </p>
 
                 <!-- Tarjeta Bizum Directo -->
-                <div class="bg-white border border-rosaBorde p-6 rounded-2xl max-w-sm mx-auto shadow-sm">
-                    <span class="text-xs uppercase tracking-wider text-doradoTierra font-medium block mb-1">Bizum Directo</span>
-                    <span class="font-serif text-2xl sm:text-3xl font-medium text-textoOscuro tracking-wider block">
+                <div class="bg-white border border-doradoMarco/55 p-5 sm:p-6 rounded-2xl max-w-sm mx-auto shadow-sm">
+                    <span class="text-xs uppercase tracking-wider text-burdeosSuave font-semibold block mb-1">Bizum Directo</span>
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold text-textoPrincipal tracking-wider block">
                         +34 603 23 53 86
                     </span>
-                    <span class="text-[11px] text-textoMute mt-1 block">Aportaciones libres y reservas</span>
+                    <span class="text-[11px] text-textoSecundario mt-1 block">Aportaciones libres y reservas</span>
                 </div>
 
                 <!-- Botones de Enlace a WhyDonate y Notificación WhatsApp -->
-                <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
                     <a href="https://whydonate.com/es/fundraising/sosten-mi-proyecto-holistico-apoya-mi-labor-de-presencia-y-bienestar" 
                        target="_blank" 
-                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-doradoTierra hover:bg-doradoHover text-white px-7 py-3 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all shadow-sm">
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-doradoOscuro hover:bg-doradoHover text-white px-7 py-3 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all shadow-sm">
                         <span>💛</span> Apoyar en WhyDonate
                     </a>
                     <a href="https://wa.me/34603235386?text=Hola%20Sara,%20he%20realizado%20una%20aportaci%C3%B3n%20y%20quer%C3%ADa%20avisarte" 
@@ -607,26 +699,27 @@
 
     </main>
 
-    <!-- Pie de Página Refinado -->
-    <footer class="border-t border-rosaBorde/80 bg-gradient-to-b from-rosaPastel/25 to-tierraSuave/60 py-12 px-6 text-center text-xs text-textoMute font-light mt-12">
-        <div class="max-w-xl mx-auto space-y-3">
-            <p class="font-serif text-lg text-textoOscuro font-medium">Presencia y Armonía</p>
+    <!-- Pie de Página Refinado con aviso de bienestar de la imagen -->
+    <footer class="border-t border-doradoMarco/45 bg-white/80 py-10 px-4 sm:px-6 text-center text-xs text-textoSecundario font-light mt-10">
+        <div class="max-w-xl mx-auto space-y-2.5">
+            <p class="font-serif text-xl text-textoPrincipal font-semibold">Presencia y Armonía</p>
+            <p>
+                WhatsApp / Teléfono: 
+                <a href="https://wa.me/34603235386" target="_blank" class="text-burdeosSuave font-semibold hover:underline">
+                    603 235 386
+                </a>
+                · Bizum: <span class="font-medium text-textoPrincipal">+34 603 23 53 86</span>
+            </p>
             <p>
                 Libro oficial: 
-                <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="text-doradoTierra font-medium hover:underline">
+                <a href="https://saragomezm93-hash.github.io/tiempoparati/" target="_blank" rel="noopener noreferrer" class="text-doradoOscuro font-medium hover:underline">
                     Tiempo para ti
                 </a>
             </p>
-            <p>
-                Atención directa por WhatsApp: 
-                <a href="https://wa.me/34603235386" target="_blank" class="text-doradoTierra font-medium hover:underline">
-                    +34 603 23 53 86
-                </a>
-            </p>
-            <p>
-                Bizum: <span class="font-medium text-textoOscuro">+34 603 23 53 86</span>
-            </p>
-            <div class="pt-4 text-[11px] text-textoMute/70">
+            <div class="pt-3 border-t border-doradoMarco/25 text-[11px] text-textoSecundario/90 max-w-md mx-auto leading-relaxed">
+                Acompañamiento orientado al bienestar personal y la relajación. No sustituye ningún tratamiento médico ni psicológico.
+            </div>
+            <div class="pt-2 text-[11px] text-textoSecundario/70">
                 &copy; 2026 Espacio de Presencia y Armonía. Todos los derechos reservados.
             </div>
         </div>
